@@ -304,15 +304,19 @@ export function DeliveryAreaMap({ pin, className }: { pin?: Pin; className?: str
         // No role="img" here: MapLibre puts a focusable canvas inside, and an
         // image can't contain a control (axe nested-interactive, register #70).
         // The description is read from the sr-only line below instead.
+        // MapLibre gets its own inner div: it adds classes to its container
+        // (position: relative among them), and React rewriting className on
+        // `ready` would strip them and shift the canvas over the day buttons.
         <div
-          ref={box}
           inert={!ready}
           className={
             ready
               ? 'h-[26rem] w-full overflow-hidden rounded-md border border-line md:h-[32rem]'
               : 'pointer-events-none absolute inset-0 opacity-0'
           }
-        />
+        >
+          <div ref={box} className="size-full" />
+        </div>
       )}
       {ready && (
         <figcaption className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-muted">

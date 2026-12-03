@@ -38,7 +38,7 @@ export function PostcodeForm({
           autoCapitalize="characters"
           spellCheck={false}
           maxLength={10}
-          placeholder="e.g. BT79 7AB"
+          placeholder="e.g. BT78 5EJ"
           defaultValue={defaultValue}
           required
           className={cn(
