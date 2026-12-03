@@ -1,6 +1,7 @@
 import 'server-only';
 import { serverClient } from '@/lib/supabase/server';
 import { adminClient } from '@/lib/supabase/admin';
+import { deliveryDaysFor } from '@/lib/delivery';
 
 export type OrderSummary = {
   id: string;
@@ -100,6 +101,8 @@ export type SavedAddress = {
   town: string;
   postcode: string;
   miles: number | null;
+  /** Days the van comes here, worked out from the saved coordinates against today's rounds. */
+  days: number[];
   deliveryEligible: boolean | null;
   isDefault: boolean;
 };
@@ -110,18 +113,23 @@ export async function myAddresses(): Promise<SavedAddress[]> {
   if (!supabase) return [];
   const { data } = await supabase
     .from('addresses')
-    .select('id, label, line1, line2, town, postcode, distance_miles, delivery_eligible, is_default, created_at')
+    .select('id, label, line1, line2, town, postcode, distance_miles, lat, lng, delivery_eligible, is_default, created_at')
     .order('is_default', { ascending: false })
     .order('created_at', { ascending: true });
-  return (data ?? []).map((a) => ({
-    id: a.id,
-    label: a.label,
-    line1: a.line1,
-    line2: a.line2,
-    town: a.town,
-    postcode: a.postcode,
-    miles: a.distance_miles == null ? null : Number(a.distance_miles),
-    deliveryEligible: a.delivery_eligible,
-    isDefault: a.is_default,
-  }));
+  return (data ?? []).map((a) => {
+    // Rounds change (3 Dec 2026), so eligibility is worked out now, not trusted from when it was saved.
+    const days = a.lat != null && a.lng != null ? deliveryDaysFor({ lat: Number(a.lat), lng: Number(a.lng) }) : [];
+    return {
+      id: a.id,
+      label: a.label,
+      line1: a.line1,
+      line2: a.line2,
+      town: a.town,
+      postcode: a.postcode,
+      miles: a.distance_miles == null ? null : Number(a.distance_miles),
+      days,
+      deliveryEligible: a.lat != null && a.lng != null ? days.length > 0 : a.delivery_eligible,
+      isDefault: a.is_default,
+    };
+  });
 }

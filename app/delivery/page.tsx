@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { CircleAlert, CircleCheck, Store } from 'lucide-react';
 import { deliveryPage as copy } from '@/content/pages';
-import { districts, radiusMiles } from '@/content/delivery';
+import { deliveryRounds, mapTowns, roundRadiusMiles } from '@/content/delivery';
 import { site } from '@/content/site';
-import { checkPostcode } from '@/lib/delivery';
+import { checkPostcode, dayList, deliveryDaysFor } from '@/lib/delivery';
 import { Container } from '@/components/ui/container';
 import { Heading } from '@/components/ui/heading';
 import { Breadcrumbs } from '@/components/shop/breadcrumbs';
@@ -64,10 +64,10 @@ export default async function DeliveryPage({ searchParams }: Props) {
                 )}
                 <div>
                   <h2 className="text-xl font-semibold">
-                    {(result.delivers ? copy.results.delivers : copy.results.collect)(result.postcode, Math.round(result.miles)).heading}
+                    {(result.delivers ? copy.results.delivers(result.postcode, dayList(result.days, true)) : copy.results.collect(result.postcode)).heading}
                   </h2>
                   <p className="mt-1">
-                    {(result.delivers ? copy.results.delivers : copy.results.collect)(result.postcode, Math.round(result.miles)).body}
+                    {(result.delivers ? copy.results.delivers(result.postcode, dayList(result.days, true)) : copy.results.collect(result.postcode)).body}
                   </p>
                 </div>
               </div>
@@ -89,6 +89,25 @@ export default async function DeliveryPage({ searchParams }: Props) {
             )}
           </div>
 
+          <section aria-labelledby="rounds-heading" className="mt-10">
+            <h2 id="rounds-heading" className="text-xl font-semibold">{copy.roundsHeading}</h2>
+            <p className="mt-1 text-ink-muted">{copy.roundsNote(roundRadiusMiles)}</p>
+            <dl className="mt-4 divide-y divide-line rounded-md border border-line">
+              {deliveryRounds.map((r) => (
+                <div
+                  key={r.weekday}
+                  className={`grid gap-1 px-4 py-3 sm:grid-cols-[7.5rem_1fr] ${result.kind === 'ok' && result.days.includes(r.weekday) ? 'bg-teal-soft' : ''}`}
+                >
+                  <dt className="font-semibold">
+                    {r.day}
+                    {result.kind === 'ok' && result.days.includes(r.weekday) && <span className="sr-only"> (your delivery day)</span>}
+                  </dt>
+                  <dd>{r.towns.map((t) => t.name).join(', ')}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
           <dl className="mt-10 divide-y divide-line border-y border-line">
             {copy.details.map((d) => (
               <div key={d.heading} className="py-5">
@@ -101,29 +120,30 @@ export default async function DeliveryPage({ searchParams }: Props) {
 
         <div className="lg:sticky lg:top-6">
           <DeliveryAreaMap
-            pin={result.kind === 'ok' ? { lat: result.lat, lng: result.lng, label: result.postcode, delivers: result.delivers } : undefined}
+            pin={result.kind === 'ok' ? { lat: result.lat, lng: result.lng, label: result.postcode, days: result.days } : undefined}
           />
           <details className="mt-6 rounded-md border border-line">
             <summary className="flex min-h-11 cursor-pointer items-center px-4 font-semibold">{copy.townsHeading}</summary>
             <table className="w-full table-fixed text-sm">
-              <caption className="sr-only">Approximate distance from our store to the centre of each postcode district</caption>
+              <caption className="sr-only">Delivery days for towns and villages around our rounds, measured to the centre of each</caption>
               <thead>
                 <tr className="border-y border-line text-left text-ink-muted">
                   <th scope="col" className="px-3 py-2 font-medium sm:px-4">Town</th>
-                  <th scope="col" className="w-[4.5rem] px-2 py-2 font-medium sm:w-24 sm:px-4">District</th>
-                  <th scope="col" className="w-14 px-2 py-2 text-right font-medium sm:w-20 sm:px-4">Miles</th>
-                  <th scope="col" className="w-[4.75rem] px-3 py-2 font-medium sm:w-28 sm:px-4">Delivery</th>
+                  <th scope="col" className="px-3 py-2 font-medium sm:px-4">Delivery days</th>
                 </tr>
               </thead>
               <tbody>
-                {[...districts].sort((a, b) => a.miles - b.miles).map((d) => (
-                  <tr key={d.outcode} className="border-b border-line last:border-0">
-                    <th scope="row" className="px-3 py-2 text-left font-medium break-words sm:px-4">{d.town.replace('~', '~\u200b')}</th>
-                    <td className="px-2 py-2 sm:px-4">{d.outcode}</td>
-                    <td className="px-2 py-2 text-right tabular-nums sm:px-4">{d.miles.toFixed(1)}</td>
-                    <td className="px-3 py-2 sm:px-4">{d.miles <= radiusMiles ? 'Yes' : 'Collect'}</td>
-                  </tr>
-                ))}
+                {[...mapTowns]
+                  .map((t) => ({ name: t.name, days: deliveryDaysFor(t) }))
+                  .sort((a, b) => a.name.localeCompare(b.name))
+                  .map((t) => (
+                    <tr key={t.name} className="border-b border-line last:border-0">
+                      <th scope="row" className="px-3 py-2 text-left font-medium break-words sm:px-4">{t.name.replace('~', '~\u200b')}</th>
+                      <td className="px-3 py-2 sm:px-4">
+                        {t.days.length ? t.days.map((d) => deliveryRounds.find((r) => r.weekday === d)!.day.slice(0, 3)).join(', ') : 'Collect only'}
+                      </td>
+                    </tr>
+                  ))}
               </tbody>
             </table>
           </details>

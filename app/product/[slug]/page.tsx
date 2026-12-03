@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: product.name,
     description:
       product.description ??
-      `${product.name} from Absolute Catering Supplies, Omagh. Delivered within 30 miles or click & collect.`,
+      `${product.name} from Absolute Catering Supplies, Omagh. Delivered on our van rounds or click & collect.`,
     alternates: { canonical: `/product/${product.slug}` },
     // No longer sold: the page stays up for old links, but search engines can drop it.
     ...(isNotStocked(product) || !isOnShelves(product) ? { robots: { index: false } } : {}),
@@ -132,7 +132,7 @@ export default async function ProductPage({ params }: Params) {
               <li className="flex items-start gap-3">
                 <Truck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-brand" />
                 <span>
-                  Delivered in our refrigerated van within 30 miles of Omagh, or click &amp; collect.{' '}
+                  Delivered in our refrigerated van on our rounds around Omagh, or click &amp; collect.{' '}
                   <Link href="/delivery" className="font-semibold text-accent underline underline-offset-4">
                     Check your postcode
                   </Link>

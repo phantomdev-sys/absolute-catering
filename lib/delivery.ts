@@ -1,11 +1,13 @@
-import { store, radiusMiles } from '@/content/delivery';
+import { store, deliveryRounds, roundRadiusMiles, type Weekday } from '@/content/delivery';
 
 /**
- * Delivery eligibility: straight-line distance from the store to a postcode.
+ * Delivery eligibility by day: which of the van's rounds (content/delivery.ts)
+ * reach a postcode.
  *
- * Runs on the server only. The browser never decides eligibility — at checkout
- * the same function re-checks the address, so a hand-edited request can't book
- * a delivery slot outside the radius.
+ * checkPostcode runs on the server. The browser only uses the days to decide
+ * which slots to show; at checkout the server re-checks the address AND the
+ * slot's day, so a hand-edited request can't book a day the van doesn't come.
+ * The pure helpers below are shared with the checkout form.
  */
 
 export type DeliveryCheck =
@@ -18,7 +20,10 @@ export type DeliveryCheck =
       postcode: string;
       lat: number;
       lng: number;
+      /** Straight-line miles from the store (for information only). */
       miles: number;
+      /** Days the van comes to this postcode, Monday first. Empty = collect only. */
+      days: Weekday[];
       delivers: boolean;
       district: string | null;
     };
@@ -38,6 +43,29 @@ export function milesBetween(a: { lat: number; lng: number }, b: { lat: number; 
   const dLng = toRad(b.lng - a.lng);
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
   return 2 * 3958.8 * Math.asin(Math.sqrt(h));
+}
+
+/** The weekdays whose round reaches this point (within the radius of any of its towns). */
+export function deliveryDaysFor(p: { lat: number; lng: number }): Weekday[] {
+  return deliveryRounds
+    .filter((r) => r.towns.some((t) => milesBetween(t, p) <= roundRadiusMiles))
+    .map((r) => r.weekday);
+}
+
+const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+/** "Monday", "Monday and Thursday", "Monday, Thursday and Friday". */
+export function dayList(days: readonly number[], plural = false): string {
+  const names = days.map((d) => DAY_NAMES[d] + (plural ? 's' : ''));
+  return names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+}
+
+const ukDow = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short' });
+const DOW: Record<string, Weekday> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+/** Day of the week a timestamp falls on in UK time (0 = Sunday). */
+export function ukWeekday(iso: string): Weekday {
+  return DOW[ukDow.format(new Date(iso))] ?? 0;
 }
 
 export async function checkPostcode(raw: string | undefined): Promise<DeliveryCheck> {
@@ -60,13 +88,15 @@ export async function checkPostcode(raw: string | undefined): Promise<DeliveryCh
     // Some valid postcodes (PO boxes, new builds) have no coordinates yet.
     if (latitude == null || longitude == null) return { kind: 'unavailable', postcode };
     const miles = milesBetween(store, { lat: latitude, lng: longitude });
+    const days = deliveryDaysFor({ lat: latitude, lng: longitude });
     return {
       kind: 'ok',
       postcode,
       lat: latitude,
       lng: longitude,
       miles: Math.round(miles * 10) / 10,
-      delivers: miles <= radiusMiles,
+      days,
+      delivers: days.length > 0,
       district: admin_district,
     };
   } catch {

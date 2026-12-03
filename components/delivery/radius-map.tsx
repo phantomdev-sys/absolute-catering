@@ -1,32 +1,51 @@
-import { store, radiusMiles, districts } from '@/content/delivery';
-import { milesBetween } from '@/lib/delivery';
+import { store, districts, deliveryRounds, roundRadiusMiles } from '@/content/delivery';
+import { deliveryDaysFor } from '@/lib/delivery';
 
 /**
- * The 30-mile ring — the site's signature moment.
+ * The delivery rounds as a plain SVG, drawn from real coordinates: a circle
+ * of `roundRadiusMiles` around every town on a round, merged into one shape,
+ * the main town in each nearby postcode district, and the store. Pass a `day`
+ * to highlight that day's round and a `pin` to drop the customer's postcode.
  *
- * A plain SVG drawn on the server from real coordinates: the store at the
- * centre, the delivery radius as a ring, and the main town in each nearby
- * postcode district placed where it actually is. Pass a `pin` and the
- * customer's own postcode drops onto it, inside or outside the ring.
- *
- * Projection is a local equirectangular one (longitude scaled by cos(latitude)),
- * which is accurate to well under a mile at this size. No map tiles, no
- * third-party requests, nothing to load.
+ * It shows while the real map loads and stays if the map can't (no WebGL,
+ * tiles blocked, JavaScript off). Projection is a local equirectangular one
+ * (longitude scaled by cos(latitude)), accurate to well under a mile here.
  */
 
 const W = 540;
 const H = 420;
-const CX = 270;
-const CY = 208;
-const PX_PER_MILE = 150 / radiusMiles;
+const PAD = 14;
 const MILES_PER_DEG_LAT = 69.0;
 const MILES_PER_DEG_LNG = 69.17 * Math.cos((store.lat * Math.PI) / 180);
 
+// Miles east/north of the store.
+const toMiles = (lat: number, lng: number) => ({
+  x: (lng - store.lng) * MILES_PER_DEG_LNG,
+  y: (lat - store.lat) * MILES_PER_DEG_LAT,
+});
+
+// Fit every round's circles into the drawing.
+const hubs = [...new Map(deliveryRounds.flatMap((r) => r.towns).map((t) => [t.name, t])).values()];
+const ext = hubs.reduce(
+  (b, t) => {
+    const m = toMiles(t.lat, t.lng);
+    return {
+      minX: Math.min(b.minX, m.x - roundRadiusMiles),
+      maxX: Math.max(b.maxX, m.x + roundRadiusMiles),
+      minY: Math.min(b.minY, m.y - roundRadiusMiles),
+      maxY: Math.max(b.maxY, m.y + roundRadiusMiles),
+    };
+  },
+  { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity },
+);
+const PX_PER_MILE = Math.min((W - 2 * PAD) / (ext.maxX - ext.minX), (H - 2 * PAD) / (ext.maxY - ext.minY));
+const OX = (W - (ext.maxX - ext.minX) * PX_PER_MILE) / 2 - ext.minX * PX_PER_MILE;
+const OY = (H - (ext.maxY - ext.minY) * PX_PER_MILE) / 2 + ext.maxY * PX_PER_MILE;
+const R = roundRadiusMiles * PX_PER_MILE;
+
 function project(lat: number, lng: number) {
-  return {
-    x: CX + (lng - store.lng) * MILES_PER_DEG_LNG * PX_PER_MILE,
-    y: CY - (lat - store.lat) * MILES_PER_DEG_LAT * PX_PER_MILE,
-  };
+  const m = toMiles(lat, lng);
+  return { x: OX + m.x * PX_PER_MILE, y: OY - m.y * PX_PER_MILE };
 }
 
 // Label side per town, chosen by hand so neighbours don't collide.
@@ -50,10 +69,16 @@ const LABEL: Record<string, 'left' | 'right' | 'above' | 'below'> = {
   BT61: 'right',
 };
 
-type Pin = { lat: number; lng: number; label: string; delivers: boolean };
+type Pin = { lat: number; lng: number; label: string; days: number[] };
 
-export function RadiusMap({ pin, className }: { pin?: Pin; className?: string }) {
-  const shown = districts.filter((d) => LABEL[d.outcode]);
+export function RadiusMap({ pin, day = 0, className }: { pin?: Pin; day?: number; className?: string }) {
+  // Towns that would sit on or past the edge of the drawing are left off.
+  const shown = districts.filter((d) => {
+    if (!LABEL[d.outcode]) return false;
+    const p = project(d.lat, d.lng);
+    return p.x > 40 && p.x < W - 40 && p.y > 24 && p.y < H - 24;
+  });
+  const round = deliveryRounds.find((r) => r.weekday === day);
   const pinPoint = pin ? project(pin.lat, pin.lng) : null;
   // A far-away postcode would fall off the drawing; clamp it to the edge and
   // say so in its label rather than pretending it's nearby.
@@ -62,37 +87,41 @@ export function RadiusMap({ pin, className }: { pin?: Pin; className?: string })
   const pinDraw = pinPoint
     ? { x: Math.min(W - 12, Math.max(12, pinPoint.x)), y: Math.min(H - 12, Math.max(12, pinPoint.y)) }
     : null;
+  const circles = hubs.map((t) => ({ name: t.name, ...project(t.lat, t.lng) }));
 
   const summary = pin
-    ? `Map of our 30-mile delivery area around Omagh. ${pin.label} is ${Math.round(milesBetween(store, pin))} miles away, ${pin.delivers ? 'inside' : 'outside'} the area.`
-    : 'Map of our 30-mile delivery area around Omagh, with nearby towns marked.';
+    ? `Map of our delivery rounds around Omagh. ${pin.label} is ${pin.days.length ? 'inside them' : 'outside them'}.`
+    : `Map of our delivery rounds: ${roundRadiusMiles} miles around the towns on each weekday's round.`;
 
   return (
     <figure className={className}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={summary} className="h-auto w-full">
-        {/* Delivery area */}
-        <circle cx={CX} cy={CY} r={150} fill="var(--color-teal-soft)" />
-        <circle
-          cx={CX}
-          cy={CY}
-          r={150}
-          fill="none"
-          stroke="var(--color-accent)"
-          strokeWidth={2}
-          strokeDasharray="6 6"
-        />
-        <circle cx={CX} cy={CY} r={75} fill="none" stroke="var(--color-line-strong)" strokeWidth={1} strokeDasharray="2 5" />
-        <text x={CX - 150 + 6} y={CY - 4} className="map-label-sm" fill="var(--color-ink-muted)">
-          30 miles
-        </text>
-        <text x={CX - 75 + 6} y={CY - 4} className="map-label-sm" fill="var(--color-ink-muted)">
-          15 miles
-        </text>
+        {/* Delivery area: every circle stroked, then filled over, so only the outer edge shows. */}
+        <g fill="none" stroke="var(--color-accent)" strokeWidth={4} strokeDasharray="6 6">
+          {circles.map((c) => (
+            <circle key={c.name} cx={c.x} cy={c.y} r={R} />
+          ))}
+        </g>
+        <g fill="var(--color-teal-soft)">
+          {circles.map((c) => (
+            <circle key={c.name} cx={c.x} cy={c.y} r={R} />
+          ))}
+        </g>
+        {/* The chosen day's round */}
+        {round && (
+          // Opacity on the group, not each circle, so overlaps don't darken.
+          <g fill="var(--color-accent)" opacity={0.22}>
+            {round.towns.map((t) => {
+              const p = project(t.lat, t.lng);
+              return <circle key={t.name} cx={p.x} cy={p.y} r={R} />;
+            })}
+          </g>
+        )}
 
         {/* Towns */}
         {shown.map((d) => {
           const p = project(d.lat, d.lng);
-          const inside = d.miles <= radiusMiles;
+          const inside = round ? deliveryDaysFor(d).includes(round.weekday) : deliveryDaysFor(d).length > 0;
           const side = LABEL[d.outcode];
           const t =
             side === 'left'
@@ -127,17 +156,24 @@ export function RadiusMap({ pin, className }: { pin?: Pin; className?: string })
         })}
 
         {/* The store */}
-        <circle cx={CX} cy={CY} r={9} fill="var(--color-brand)" stroke="var(--color-ground)" strokeWidth={3} />
-        <text x={CX} y={CY + 28} textAnchor="middle" className="map-label-lg" fontWeight={700} fill="var(--color-brand)">
-          Omagh · our store
-        </text>
+        {(() => {
+          const s = project(store.lat, store.lng);
+          return (
+            <>
+              <circle cx={s.x} cy={s.y} r={9} fill="var(--color-brand)" stroke="var(--color-ground)" strokeWidth={3} />
+              <text x={s.x} y={s.y + 28} textAnchor="middle" className="map-label-lg" fontWeight={700} fill="var(--color-brand)">
+                Omagh · our store
+              </text>
+            </>
+          );
+        })()}
 
         {/* The customer's postcode */}
         {pinDraw && pin && (
           <g>
             <path
               d={`M${pinDraw.x} ${pinDraw.y} l-9 -16 a10 10 0 1 1 18 0 z`}
-              fill={pin.delivers ? 'var(--color-accent)' : 'var(--color-ink)'}
+              fill={pin.days.length ? 'var(--color-accent)' : 'var(--color-ink)'}
               stroke="var(--color-ground)"
               strokeWidth={2}
             />
@@ -161,7 +197,7 @@ export function RadiusMap({ pin, className }: { pin?: Pin; className?: string })
         )}
       </svg>
       <figcaption className="mt-2 text-xs text-ink-muted">
-        Distances are measured in a straight line from our store to the centre of each postcode district.
+        Each round covers {roundRadiusMiles} miles in a straight line around its towns, measured to the centre of each postcode district.
       </figcaption>
     </figure>
   );

@@ -10,9 +10,7 @@ Last updated: 2026-11-06 · Open: 34 · Blocked: 3
 | 3 | Product data sheet (due 16 Oct): no sign of it in Drive or email | Client | 2026-10-20 | Blocked | Gates launch: price, pack size, VAT, sell-online, allergens. Alex pushing client; launch asap with what arrives |
 | 4 | Allergen + ingredients data with named written sign-off | Client | 2026-10-20 | Blocked | Legal requirement before any product is sold online |
 | 6 | Download WP media library (114 files, renamed by slug) | Alex | 2026-10-20 | Waiting | Export received 20 Oct. Run `bash scripts/fetch-wp-media.sh` on the Mac (site blocked from Claude's side); then Claude sorts the 24 unsorted files |
-| 7 | Delivery slots: days, times, capacity, cut-off, blackout dates | Client | 2026-10-20 | Blocked | Slot engine built configurable; can't go live without values |
 | 8 | Collection slots: hours, capacity | Client | 2026-10-20 | Waiting | |
-| 10 | 30-mile straight-line radius incl. ROI for now; Alex asking client about crossing the border | Alex | 2026-10-20 | Decided | Revisit once on screen. Postcodes.io is UK-only, so Eircode lookup needed if ROI delivery stays in |
 | 11 | Stripe: new or existing account, business email, who holds it | Client | 2026-10-20 | Waiting | No Stripe connector in session; Alex sets up |
 | 13 | Order notifications: recipients and format (email, printed picking list) | Client | 2026-10-20 | Waiting | |
 | 14 | Range beyond the 56 online | Alex | 2026-10-20 | Decided | Launch with the 56; range grows on the retainer. Notes: WP pages exist for Ham, Butter, Cheese, Pre Packed Dinners, Chicken Chunks, Food Wrap, Christmas with 0 products; 12 menu links 404 (Drinks, Pasta, Condiments, Cleaning…) |
@@ -60,15 +58,20 @@ Last updated: 2026-11-06 · Open: 34 · Blocked: 3
 | 67 | Still no price or pack size: Fresh Steak Burgers, Chocolate Fudge Cake, Pizza Snack | Client | 2026-11-13 | Waiting | Ask Ciaran |
 | 68 | Confirm with Ciaran: does the shop sell both 10" (£1.25) and 12" (£1.75) gluten-free pizza bases? Seasoned Crispy Cubes brand (Chef's Excellence?) | Client | 2026-11-23 | Open | From the 6 Nov photo batch |
 | 69 | Seasonal homepage heroes: December (Christmas) done 23 Nov. Plan photos and copy for the other months/seasons (e.g. New Year, Easter, summer BBQ, back to school, Halloween) | Phantom | 2026-11-23 | Open | content/seasonal-heroes.ts; each photo costs 1 Adobe Stock credit (~37 left) |
-| 70 | check:a11y flags 'nested-interactive' (serious, target :root) on / and /delivery, the two pages with the delivery radius map; intermittent (1–2 hits per run). Not caused by the 23 Nov design pass (no map or interactive markup changed). Investigate the map component before launch | Phantom | 2026-11-23 | Open | Run with PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome (path changed) |
 | 71 | New-order email (lib/notify-order.ts, 23 Nov) needs, in Vercel Production: RESEND_API_KEY, ORDER_EMAIL_FROM (an address on a domain verified in Resend) and ORDER_NOTIFY_EMAILS = Noel, Ciaran, Alex. Take Alex off once the shop is comfortable (Alex: first week or so after launch) | Phantom | 2026-11-23 | Open | Until set, no email is sent; orders still show on /staff |
 | 72 | Orders are confirmed only when the customer reaches the success page after paying. If they close the tab first, the card is held but the order stays 'awaiting payment' and no email is sent. Add a Stripe webhook (checkout.session.completed) before launch | Phantom | 2026-11-23 | Open | Pre-existing; found while adding the order email |
 | 73 | 44 products hidden 23 Nov until they have a photo and/or a price (25 need a photo only: bacon x5, puddings, eggs x2, fresh/pulled chicken, Halfners, goujons, kebabs, Diggers wings, Lutosa oven fries, salmon, noodles x2, blue roll x2, green cutlery x3, black spoons; 19 need both). List sent to Ciaran. 141 products live | Client | 2026-11-23 | Waiting | They reappear automatically once photo + price are in |
+| 74 | Delivery capacity per day: set to 12 orders (assumption; old demo slots were 2 × 6). Confirm with Ciaran, then update `slot_templates.capacity` | Client | 2026-12-03 | Waiting | Data change only |
+| 75 | Single-day areas and the 6-day booking horizon: a customer on a one-day round (e.g. Cookstown, Wednesday) who orders on that weekday after the 22:00 cut-off the night before sees no slot until the next day (next week's run is 7 days out; card holds last ~7 days, so not extended) | Phantom | 2026-12-03 | Open | Revisit if customers report it; option: allow 7 days for delivery and capture on the morning |
+| 76 | Areas dropped from delivery by the rounds (3 Dec): Derry~Londonderry, Limavady, Dungiven, Claudy, Feeny, Belleek, Armagh. Ciaran to be told (update note) | Alex | 2026-12-03 | Waiting | Click & collect only there |
 
 ## Resolved
 
 | # | Item | Resolved | Outcome |
 |---|------|----------|---------|
+| 7 | Delivery slots | 2026-12-03 | Rounds by day (Ciaran's list): Mon Omagh/Ballygawley/Augher/Clogher; Tue Enniskillen; Wed Cookstown/Magherafelt; Thu Omagh/Fintona/Trillick/Loughmacrory; Fri Omagh/Castlederg/Newtownstewart/Drumquin; 10:00–16:00; cut-off 22:00 night before. Capacity still #74 |
+| 10 | Delivery radius | 2026-12-03 | Replaced by the rounds: 15 miles straight line around each round's towns, every day (Alex's call). Checker, map, checkout and server all use `content/delivery.ts`. No ROI delivery |
+| 70 | Map a11y flag (nested-interactive) | 2026-12-03 | The map box had role="img" with MapLibre's focusable canvas inside. Role removed, description moved to an sr-only line, hidden box made `inert`. check:a11y clean |
 | 0 | Deposit ABS-CAT-WEB160926 (£1,950) | 2026-10-20 | Paid; work clear to proceed |
 | 1 | Fee for the custom rebuild | 2026-10-20 | £3,900 stands for this build (showcase project, covered by the retainer); future similar builds scoped accordingly |
 | 12 | Newsletter platform | 2026-10-20 | Resend, for newsletter and order emails |

@@ -27,7 +27,7 @@ export function Header() {
           <p className="flex items-center gap-2">
             <Truck aria-hidden="true" className="size-4 shrink-0 text-teal" />
             <span>
-              Delivery within 30 miles of Omagh <span aria-hidden="true">·</span> Click &amp; collect at Gortrush
+              Delivery Monday to Friday on our van rounds <span aria-hidden="true">·</span> Click &amp; collect at Gortrush
             </span>
           </p>
           <p className="flex items-center gap-4">

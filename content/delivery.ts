@@ -1,14 +1,18 @@
 /**
- * Delivery area.
+ * Delivery area: rounds by day.
  *
- * Coordinates are from postcodes.io (ONS Postcode Directory), fetched
- * 20 Oct 2026. Distances are straight-line ("as the crow flies") from the
- * store's postcode to the centre of each postcode district. Town names are the
- * main town in each district.
+ * Decision 3 Dec 2026 (Ciaran's list, Alex's call on the radius): the van runs
+ * a set round each weekday. A round is a few named towns; an address gets that
+ * day if it is within `roundRadiusMiles` (straight line) of ANY of them. One
+ * address can get several days. Nothing outside every round is delivered to
+ * (click & collect instead). This replaced the single 30-mile circle around
+ * the store (20 Oct 2026). Delivery slots are 10:00–16:00 on each round's day
+ * (slot_templates in the database).
  *
- * Decided 20 Oct 2026: 30 miles straight line, to be reviewed once on screen
- * (register #10). Slots are still with the client (register #7–8); the
- * delivery charge and minimum are set at the bottom of this file (#9).
+ * Coordinates: towns from OpenStreetMap (Nominatim, 27 Oct 2026); Loughmacrory
+ * from gazetteer.org.uk (3 Dec 2026); districts from postcodes.io (ONS
+ * Postcode Directory, 20 Oct 2026). The delivery charge and minimum are at the
+ * bottom of this file.
  */
 
 export const store = {
@@ -17,7 +21,11 @@ export const store = {
   lng: -7.324825,
 };
 
-export const radiusMiles = 30;
+/** Straight-line miles around each town in a round (3 Dec 2026, every day). */
+export const roundRadiusMiles = 15;
+
+/** 1 = Monday … 5 = Friday, as JavaScript's getDay() and Postgres's dow. */
+export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
 export type District = {
   outcode: string;
@@ -49,7 +57,7 @@ export type MapTown = { name: string; kind: 'city' | 'town' | 'village'; lat: nu
 
 /**
  * Towns and villages labelled on the delivery map, so customers can find
- * their own place at the zoom that shows the whole 30-mile area (the base map
+ * their own place at the zoom that shows every round (the base map
  * only labels larger towns at that zoom). Coordinates from OpenStreetMap
  * (Nominatim), fetched 27 Oct 2026. Lifford and Ballybofey are across the
  * border in Co. Donegal.
@@ -61,6 +69,7 @@ export const mapTowns: MapTown[] = [
   { name: 'Drumquin', kind: 'village', lat: 54.61568, lng: -7.48852 },
   { name: 'Sixmilecross', kind: 'village', lat: 54.55721, lng: -7.11905 },
   { name: 'Carrickmore', kind: 'village', lat: 54.59749, lng: -7.05304 },
+  { name: 'Loughmacrory', kind: 'village', lat: 54.62606, lng: -7.10947 },
   { name: 'Beragh', kind: 'village', lat: 54.55083, lng: -7.15897 },
   { name: 'Newtownstewart', kind: 'village', lat: 54.71731, lng: -7.37902 },
   { name: 'Gortin', kind: 'village', lat: 54.71753, lng: -7.23271 },
@@ -111,6 +120,23 @@ export const mapTowns: MapTown[] = [
   { name: 'Benburb', kind: 'village', lat: 54.4124, lng: -6.74364 },
   { name: 'Lifford', kind: 'town', lat: 54.8327, lng: -7.48347 },
   { name: 'Ballybofey', kind: 'town', lat: 54.79906, lng: -7.78195 },
+];
+
+const town = (name: string) => {
+  const t = mapTowns.find((m) => m.name === name);
+  if (!t) throw new Error(`Round town missing from mapTowns: ${name}`);
+  return { name: t.name, lat: t.lat, lng: t.lng };
+};
+
+export type Round = { weekday: Weekday; day: string; towns: { name: string; lat: number; lng: number }[] };
+
+/** The van's rounds (Ciaran, 3 Dec 2026). Order = Monday first. */
+export const deliveryRounds: Round[] = [
+  { weekday: 1, day: 'Monday', towns: ['Omagh', 'Ballygawley', 'Augher', 'Clogher'].map(town) },
+  { weekday: 2, day: 'Tuesday', towns: ['Enniskillen'].map(town) },
+  { weekday: 3, day: 'Wednesday', towns: ['Cookstown', 'Magherafelt'].map(town) },
+  { weekday: 4, day: 'Thursday', towns: ['Omagh', 'Fintona', 'Trillick', 'Loughmacrory'].map(town) },
+  { weekday: 5, day: 'Friday', towns: ['Omagh', 'Castlederg', 'Newtownstewart', 'Drumquin'].map(town) },
 ];
 
 /**

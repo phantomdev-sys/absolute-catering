@@ -31,6 +31,7 @@ Existing Supabase projects in the org that this build must NEVER touch: bowery-i
 - Never publish to production before the balance invoice is paid.
 - Decision 13 Nov 2026 (Alex): never delete a product. Lines no longer sold go in `data/client/availability.json` (`not_stocked`): with a photo they stay listed as "Not in stock", without one they're hidden from shelves and search but the page still loads (noindex). Split/renamed lines use `replaced_by` (301 to a shelf).
 - Decision 23 Nov 2026 (Alex): a product is listed (shelves, search, basket, checkout) only with BOTH a confirmed price (DB, client sheet or shop sticker; never demo £1) and the shop's own photo (`isOnShelves` in lib/catalogue.ts). Others are hidden, their pages still load (noindex, no Add button), and they reappear by themselves once both exist.
+- Decision 3 Dec 2026 (Ciaran's rounds, Alex's radius): delivery is by round, not distance from the store. Each weekday has a round of towns; an address gets a day if it is within 15 miles (straight line) of any town on that day's round. Slots: Mon–Fri 10:00–16:00, cut-off 22:00 the night before (`slot_templates`, migration 20261203T1400). The postcode checker, map, checkout slot list AND the server (`startCheckout` checks the slot's UK weekday) all use the same rule. Saved addresses are re-evaluated against current rounds, never trusted from when saved. Nowhere outside the rounds gets delivery (Derry, Limavady, Armagh, Belleek… dropped).
 - Decision 6 Nov 2026 (Ciaran): energy drinks need an age declaration at checkout (tick box "I confirm I am 16 or over", enforced server-side, recorded in order history). Not ID verification. Categories and age in `lib/age-restricted.ts`.
 
 ## Key files
@@ -39,7 +40,7 @@ Existing Supabase projects in the org that this build must NEVER touch: bowery-i
 - `docs/ARCHITECTURE-PLAN.md`: architecture and phases (approved 20 Oct 2026).
 - `docs/DESIGN-DIRECTIONS.md`: chosen direction (B · Within 30 Miles + A's label treatment) and the measured palette.
 - `content/taxonomy.ts`: aisles and shelves, mapped from the WooCommerce categories. Drives navigation AND the 301s (`lib/redirects.ts`, exported to `data/redirects/redirects.csv` by `npm run redirects:export`).
-- `content/delivery.ts`: store coordinates, radius, town distances (postcodes.io, 20 Oct 2026).
+- `content/delivery.ts`: the van's delivery rounds (one per weekday), the 15-mile radius, map towns, charge and minimum. `lib/delivery.ts` works out a postcode's days; `lib/delivery-geo.ts` draws the rounds.
 - `lib/catalogue.ts`: product data access. Supabase when configured, the WooCommerce seed otherwise.
 - `supabase/migrations/`: schema, validated in PGlite, applied to `zlzdjentqmjjnxmojtko` on 20 Oct 2026.
 - `data/scrape/`: raw 20 Oct 2026 WooCommerce Store API dump. `data/seed/`: generated seed. `scripts/seed_from_wp.py` regenerates.

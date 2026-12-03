@@ -1,21 +1,21 @@
 /**
  * Homepage copy. Facts only: what the shop sells (from the catalogue), where
- * it is, the 30-mile radius, the refrigerated van and the authorise-then-capture
+ * it is, the van's delivery rounds (content/delivery.ts), the refrigerated van and the authorise-then-capture
  * payment model (both from the brief). No opening hours or slot times until
  * the client confirms them (register #7–8); charges live in content/delivery.ts.
  */
 export const home = {
   hero: {
     eyebrow: 'Cash & carry · Open to the public',
-    heading: 'Your local cash & carry, delivered within 30 miles of Omagh',
+    heading: 'Your local cash & carry, delivered to your door',
     body: 'Fresh and frozen food, catering packaging and household essentials. We’ll bring your order out in our refrigerated van, or have it packed and ready to collect from the store.',
     formLabel: 'Check if we deliver to you',
     formNote: 'Outside the area? You can still order online and collect from us at Gortrush.',
   },
   area: {
     eyebrow: 'Where we deliver',
-    heading: 'Our van covers 30 miles around Omagh',
-    body: 'From Strabane to Enniskillen, Cookstown to Derry~Londonderry. Check your postcode to see if you’re in, or order online and collect from the store.',
+    heading: 'Our van’s rounds, day by day',
+    body: 'Every weekday our refrigerated van runs a set round, from Omagh out to Enniskillen, Cookstown, Magherafelt and Castlederg. Check your postcode to see your delivery days, or order online and collect from the store.',
     link: 'Check your postcode',
   },
   aisles: {
@@ -33,7 +33,7 @@ export const home = {
     steps: [
       {
         title: 'Check your postcode',
-        body: 'Within 30 miles of the store, we’ll deliver. Further out, choose click & collect.',
+        body: 'See which days our van comes to you. Outside our rounds, choose click & collect.',
       },
       {
         title: 'Fill your basket and book a slot',

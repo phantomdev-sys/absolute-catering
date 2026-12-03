@@ -5,7 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { serverClient } from '@/lib/supabase/server';
 import { siteOrigin } from '@/lib/origin';
 import { adminClient } from '@/lib/supabase/admin';
-import { checkPostcode } from '@/lib/delivery';
+import { checkPostcode, dayList } from '@/lib/delivery';
 
 export type FormState = { error?: string; notice?: string };
 
@@ -140,8 +140,8 @@ export async function addAddress(_: FormState, form: FormData): Promise<FormStat
   revalidatePath('/account');
   return {
     notice: check.delivers
-      ? `Saved. We deliver to ${check.postcode}, about ${Math.round(check.miles)} miles from the store.`
-      : `Saved. ${check.postcode} is about ${Math.round(check.miles)} miles away, outside our delivery area, so orders there are click & collect.`,
+      ? `Saved. Our van comes to ${check.postcode} on ${dayList(check.days, true)}.`
+      : `Saved. ${check.postcode} is outside our delivery rounds, so orders there are click & collect.`,
   };
 }
 

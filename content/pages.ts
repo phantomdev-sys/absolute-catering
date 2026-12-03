@@ -2,22 +2,21 @@
  * Copy for the delivery, payment and about pages.
  *
  * Payment copy mirrors the client explainer ("How payment works on your new
- * website", 20 Oct 2026). Delivery days, times, charges and minimum order are
- * not here because the client hasn't confirmed them (register #7–9); the page
- * says they're coming rather than inventing them.
+ * website", 20 Oct 2026). Delivery rounds and times confirmed by Ciaran,
+ * 3 Dec 2026 (content/delivery.ts); collection times are still to confirm.
  */
 export const deliveryPage = {
   title: 'Delivery & collection',
   intro:
-    'We deliver in our own refrigerated van to addresses within 30 miles of the store in Omagh. Anywhere further out, you can still order online and collect from us.',
+    'Our refrigerated van runs a set round each weekday, between 10am and 4pm. Check your postcode to see which days we come to you. Outside our rounds, you can still order online and collect from us.',
   results: {
-    delivers: (pc: string, miles: number) => ({
+    delivers: (pc: string, days: string) => ({
       heading: `Good news: we deliver to ${pc}`,
-      body: `You’re about ${miles} miles from the store, inside our 30-mile delivery area.`,
+      body: `Our van comes to you on ${days}, between 10am and 4pm. You’ll pick the day when you check out.`,
     }),
-    collect: (pc: string, miles: number) => ({
-      heading: `${pc} is outside our delivery area`,
-      body: `You’re about ${miles} miles from the store. You can still order online and collect from us at Gortrush.`,
+    collect: (pc: string) => ({
+      heading: `${pc} is outside our delivery rounds`,
+      body: 'You can still order online and collect from us at Gortrush.',
     }),
     invalid: 'That doesn’t look like a UK postcode. Check it and try again, or give us a call.',
     notFound: (pc: string) => `We couldn’t find ${pc}. Check it and try again, or give us a call.`,
@@ -35,10 +34,12 @@ export const deliveryPage = {
     },
     {
       heading: 'Charges and minimum order',
-      body: 'Delivery is £5, with a minimum spend of £50. Click & collect is free, with no minimum. Delivery days and collection times are being finalised and will be shown when you book.',
+      body: 'Delivery is £5, with a minimum spend of £50. Click & collect is free, with no minimum.',
     },
   ],
-  townsHeading: 'Towns in and around our delivery area',
+  roundsHeading: 'Our delivery rounds',
+  roundsNote: (miles: number) => `Each day, we deliver within ${miles} miles of the towns on that day’s round.`,
+  townsHeading: 'Delivery days by town',
 };
 
 export const paymentsPage = {
@@ -79,7 +80,7 @@ export const aboutPage = {
   intro:
     'Absolute Catering Supplies is a cash and carry on the Gortrush Industrial Estate in Omagh, and it’s open to the public.',
   body: [
-    'Our shelves carry fresh and frozen food, our own Absolute Range, gluten-free lines, catering packaging and household essentials. Now you can order them online for delivery within 30 miles, or click & collect.',
+    'Our shelves carry fresh and frozen food, our own Absolute Range, gluten-free lines, catering packaging and household essentials. Now you can order them online for delivery on our van rounds around Omagh, Enniskillen, Cookstown and Magherafelt, or click & collect.',
   ],
   // Flagged for the client: their own story, in their words, replaces this.
   awaiting: 'More about us is coming soon.',

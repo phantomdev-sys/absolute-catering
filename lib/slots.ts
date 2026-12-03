@@ -14,9 +14,11 @@ export type Slot = {
  * templates first (cheap and idempotent), then counts live holds so "x left"
  * reflects people part-way through checkout too.
  */
-export async function bookableSlots(): Promise<{ slots: Slot[]; demo: boolean }> {
+export type DemoSlots = { delivery: boolean; collection: boolean };
+
+export async function bookableSlots(): Promise<{ slots: Slot[]; demo: DemoSlots }> {
   const admin = adminClient();
-  if (!admin) return { slots: [], demo: false };
+  if (!admin) return { slots: [], demo: { delivery: false, collection: false } };
   await admin.rpc('generate_slots');
 
   const nowIso = new Date().toISOString();
@@ -28,14 +30,18 @@ export async function bookableSlots(): Promise<{ slots: Slot[]; demo: boolean }>
       .gt('cut_off_at', nowIso)
       .order('starts_at'),
     admin.from('slot_holds').select('slot_id').gt('expires_at', nowIso),
-    admin.from('slot_templates').select('id').eq('is_demo', true).eq('active', true).limit(1),
+    admin.from('slot_templates').select('type').eq('is_demo', true).eq('active', true),
   ]);
 
   const held = new Map<string, number>();
   for (const h of holds ?? []) held.set(h.slot_id, (held.get(h.slot_id) ?? 0) + 1);
 
   return {
-    demo: (demoTemplates ?? []).length > 0,
+    // Per type: delivery times are confirmed (3 Dec 2026), collection times aren't yet.
+    demo: {
+      delivery: (demoTemplates ?? []).some((t) => t.type === 'delivery'),
+      collection: (demoTemplates ?? []).some((t) => t.type === 'collection'),
+    },
     slots: (slots ?? []).map((s) => ({
       id: s.id,
       type: s.type,

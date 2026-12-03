@@ -51,7 +51,7 @@ export const seasonalHeroes: SeasonalHero[] = [
     },
     eyebrow: 'Christmas at Absolute Catering',
     heading: 'Christmas dinner, sorted',
-    body: 'Turkey, ham and stuffing, roast potatoes, sprouts and cocktail sausages, plus the foil, turkey trays and plates to serve it on. Delivered in our refrigerated van within 30 miles of Omagh, or ready to collect from the store.',
+    body: 'Turkey, ham and stuffing, roast potatoes, sprouts and cocktail sausages, plus the foil, turkey trays and plates to serve it on. Delivered in our refrigerated van on our rounds around Omagh, or ready to collect from the store.',
     favourites: {
       heading: 'Christmas favourites',
       items: [

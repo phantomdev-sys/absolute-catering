@@ -1,5 +1,20 @@
 # Notes for the next email to Ciaran (and Noel)
 
+## Update note, 3 Dec 2026: delivery rounds (not sent yet)
+
+- **Delivery now follows your van rounds.** Customers enter their postcode and only see the days the van comes to them, 10am to 4pm:
+  - Monday: Omagh, Ballygawley, Augher, Clogher
+  - Tuesday: Enniskillen
+  - Wednesday: Cookstown, Magherafelt
+  - Thursday: Omagh, Fintona, Trillick, Loughmacrory
+  - Friday: Omagh, Castlederg, Newtownstewart, Drumquin
+- **15 miles around each town on the round.** We've used 15 miles on every day (your list gave it for Wednesday and Thursday). Omagh is on three rounds, so most of the Omagh area gets Monday, Thursday and Friday.
+- **No longer delivered to:** Derry~Londonderry, Limavady, Dungiven, Claudy, Feeny, Belleek and Armagh. Customers there can still order online for click & collect.
+- **Order cut-off:** 10pm the night before.
+- **Please confirm:** how many deliveries the van can take each day (set to 12 for now).
+
+## Earlier notes, 26 Oct 2026
+
 Collected 26 Oct 2026. Not sent yet. Turn these into one email with `data/pack-labels/info-needed.csv` attached (or shared as a Google Sheet).
 
 ## Tell him

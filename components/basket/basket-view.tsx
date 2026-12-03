@@ -117,7 +117,7 @@ export function BasketView({
           Checkout <ArrowRight aria-hidden="true" className="size-4" />
         </Button>
         <ul className="mt-6 space-y-2 text-sm text-ink-muted">
-          <li className="flex gap-2"><Truck aria-hidden="true" className="size-4 shrink-0 text-brand" /> Delivery within 30 miles of Omagh</li>
+          <li className="flex gap-2"><Truck aria-hidden="true" className="size-4 shrink-0 text-brand" /> Delivery on our van rounds, Monday to Friday</li>
           <li className="flex gap-2"><Store aria-hidden="true" className="size-4 shrink-0 text-brand" /> Or click &amp; collect at Gortrush</li>
         </ul>
       </aside>

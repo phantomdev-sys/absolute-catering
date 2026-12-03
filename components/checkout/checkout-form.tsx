@@ -1,13 +1,14 @@
 'use client';
 
-import { useMemo, useState, useTransition } from 'react';
+import { useMemo, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { Lock, Store, Truck } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { useBasket } from '@/components/basket/basket-provider';
 import type { BasketProduct } from '@/components/basket/basket-view';
 import { MINIMUM_AGE } from '@/lib/age-restricted';
-import { startCheckout } from '@/app/checkout/actions';
+import { deliveryDaysForPostcode, startCheckout } from '@/app/checkout/actions';
+import { dayList, normalisePostcode, ukWeekday } from '@/lib/delivery';
 import { deliveryChargePence, deliveryMinimumPence } from '@/content/delivery';
 
 type Slot = { id: string; type: 'delivery' | 'collection'; startsAt: string; endsAt: string; left: number };
@@ -23,11 +24,14 @@ export function CheckoutForm({
   catalogue,
   slots,
   demoSlots,
+  area: initialArea,
   saved,
 }: {
   catalogue: Record<string, BasketProduct>;
   slots: Slot[];
-  demoSlots: boolean;
+  demoSlots: { delivery: boolean; collection: boolean };
+  /** The van's days for the prefilled postcode, worked out on the server. */
+  area: { postcode: string; days: number[] } | null;
   /** Prefill from the customer's saved address and profile (empty strings when none). */
   saved: { line1: string; line2: string; town: string; postcode: string; phone: string };
 }) {
@@ -48,15 +52,50 @@ export function CheckoutForm({
   const restricted = priced.filter((l) => l.p.ageRestricted);
   const [ageConfirmed, setAgeConfirmed] = useState(false);
 
-  // Slots for the chosen method, grouped by day for the grid.
+  // Delivery days for the address's postcode (content/delivery.ts rounds).
+  // The server checks again at checkout; this only decides which slots show.
+  const [area, setArea] = useState(initialArea);
+  const [areaError, setAreaError] = useState('');
+  const [checking, startCheck] = useTransition();
+  const asked = useRef(initialArea?.postcode ?? '');
+  function lookUp(raw: string) {
+    const pc = normalisePostcode(raw);
+    if (pc === asked.current) return;
+    asked.current = pc;
+    setAreaError('');
+    if (!pc) {
+      setArea(null);
+      return;
+    }
+    startCheck(async () => {
+      const r = await deliveryDaysForPostcode(pc);
+      if (asked.current !== pc) return; // a newer postcode was typed meanwhile
+      if ('error' in r) {
+        setArea(null);
+        setAreaError(r.error);
+      } else setArea(r);
+    });
+  }
+
+  // Slots for the chosen method (delivery: only the van's days for this
+  // postcode), grouped by day for the grid.
+  const visible = useMemo(
+    () =>
+      slots.filter(
+        (s) => s.type === fulfilment && (fulfilment === 'collection' || (area?.days.includes(ukWeekday(s.startsAt)) ?? false)),
+      ),
+    [slots, fulfilment, area],
+  );
+  // A chosen slot that no longer fits the postcode counts as not chosen.
+  const chosen = visible.some((s) => s.id === slotId) ? slotId : '';
   const days = useMemo(() => {
     const map = new Map<string, Slot[]>();
-    for (const s of slots.filter((s) => s.type === fulfilment)) {
+    for (const s of visible) {
       const k = dayLabel(s.startsAt);
       map.set(k, [...(map.get(k) ?? []), s]);
     }
     return [...map.entries()];
-  }, [slots, fulfilment]);
+  }, [visible]);
 
   if (priced.length === 0) {
     return (
@@ -72,7 +111,7 @@ export function CheckoutForm({
       setError(`Delivery needs a minimum spend of ${gbp(deliveryMinimumPence)}. Add ${gbp(shortfall)} more, or choose click & collect.`);
       return;
     }
-    if (!slotId) {
+    if (!chosen) {
       setError('Please choose a slot.');
       return;
     }
@@ -84,7 +123,7 @@ export function CheckoutForm({
       const result = await startCheckout({
         lines: priced.map((l) => ({ slug: l.slug, qty: l.qty })),
         fulfilment,
-        slotId,
+        slotId: chosen,
         phone: String(form.get('phone') ?? ''),
         ageConfirmed: restricted.length > 0 ? ageConfirmed : undefined,
         address:
@@ -113,7 +152,7 @@ export function CheckoutForm({
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
             <label className={choice(fulfilment === 'delivery')}>
               <input type="radio" name="fulfilment" value="delivery" checked={fulfilment === 'delivery'} onChange={() => { setFulfilment('delivery'); setSlotId(''); }} className="mt-1 size-5 accent-accent" />
-              <span><span className="flex items-center gap-2 font-semibold"><Truck aria-hidden="true" className="size-5 text-brand" />Delivery</span><span className="block text-sm text-ink-muted">Within 30 miles of Omagh, in our refrigerated van</span><span className="mt-1 block text-sm font-semibold">{gbp(deliveryChargePence)} · minimum spend {gbp(deliveryMinimumPence)}</span></span>
+              <span><span className="flex items-center gap-2 font-semibold"><Truck aria-hidden="true" className="size-5 text-brand" />Delivery</span><span className="block text-sm text-ink-muted">On our van rounds, 10am–4pm, in our refrigerated van</span><span className="mt-1 block text-sm font-semibold">{gbp(deliveryChargePence)} · minimum spend {gbp(deliveryMinimumPence)}</span></span>
             </label>
             <label className={choice(fulfilment === 'collection')}>
               <input type="radio" name="fulfilment" value="collection" checked={fulfilment === 'collection'} onChange={() => { setFulfilment('collection'); setSlotId(''); }} className="mt-1 size-5 accent-accent" />
@@ -136,7 +175,18 @@ export function CheckoutForm({
               <div className="sm:col-span-2"><label htmlFor="line1" className="text-sm font-semibold">Address line 1</label><input id="line1" name="line1" autoComplete="address-line1" required defaultValue={saved.line1} className={input} /></div>
               <div className="sm:col-span-2"><label htmlFor="line2" className="text-sm font-semibold">Address line 2 <span className="font-normal text-ink-muted">(optional)</span></label><input id="line2" name="line2" autoComplete="address-line2" defaultValue={saved.line2} className={input} /></div>
               <div><label htmlFor="town" className="text-sm font-semibold">Town</label><input id="town" name="town" autoComplete="address-level2" required defaultValue={saved.town} className={input} /></div>
-              <div><label htmlFor="postcode" className="text-sm font-semibold">Postcode</label><input id="postcode" name="postcode" autoComplete="postal-code" required defaultValue={saved.postcode} className={cn(input, 'uppercase')} /></div>
+              <div><label htmlFor="postcode" className="text-sm font-semibold">Postcode</label><input id="postcode" name="postcode" autoComplete="postal-code" required defaultValue={saved.postcode} aria-describedby="postcode-days" onBlur={(e) => lookUp(e.currentTarget.value)} onChange={(e) => { if (/\d[A-Za-z]{2}\s*$/.test(e.currentTarget.value.trim()) && e.currentTarget.value.replace(/\s/g, '').length >= 5) lookUp(e.currentTarget.value); }} className={cn(input, 'uppercase')} /></div>
+              <p id="postcode-days" role="status" className="text-sm sm:col-span-2">
+                {checking
+                  ? 'Checking your delivery days…'
+                  : areaError
+                    ? areaError
+                    : area
+                      ? area.days.length
+                        ? <>Our van comes to {area.postcode} on <strong>{dayList(area.days, true)}</strong>, 10am–4pm.</>
+                        : <>{area.postcode} is outside our delivery rounds. Please choose click &amp; collect.</>
+                      : ''}
+              </p>
               <div className="sm:col-span-2"><label htmlFor="phone" className="text-sm font-semibold">Phone, for the driver</label><input id="phone" name="phone" type="tel" autoComplete="tel" defaultValue={saved.phone} className={input} /></div>
             </div>
           </fieldset>
@@ -144,8 +194,12 @@ export function CheckoutForm({
 
         <fieldset>
           <legend className="font-display text-xl font-semibold">{fulfilment === 'delivery' ? '3. Delivery slot' : '2. Collection time'}</legend>
-          {demoSlots && <p className="mt-2 text-sm text-ink-muted">These are demo times until the shop confirms its real slots.</p>}
-          {days.length === 0 ? (
+          {demoSlots[fulfilment] && <p className="mt-2 text-sm text-ink-muted">These are demo times until the shop confirms its real slots.</p>}
+          {fulfilment === 'delivery' && !area ? (
+            <p className="mt-4 rounded-md border border-line bg-ground-subtle p-4">Enter your postcode above to see the days our van comes to you.</p>
+          ) : fulfilment === 'delivery' && area && area.days.length === 0 ? (
+            <p className="mt-4 rounded-md border border-line bg-ground-subtle p-4">We don’t deliver to {area.postcode}. Please choose click &amp; collect above.</p>
+          ) : days.length === 0 ? (
             <p className="mt-4 rounded-md border border-line bg-ground-subtle p-4">No slots are available in the next few days. Please call us on 028 8224 8104.</p>
           ) : (
             <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -155,7 +209,7 @@ export function CheckoutForm({
                   <ul className="mt-2 space-y-2">
                     {list.map((s) => {
                       const full = s.left <= 0;
-                      const on = slotId === s.id;
+                      const on = chosen === s.id;
                       return (
                         <li key={s.id}>
                           <label className={cn('flex min-h-11 items-center justify-between gap-2 rounded-md border px-3', full ? 'cursor-not-allowed border-line text-ink-muted' : 'cursor-pointer', on ? 'border-2 border-accent bg-teal-soft' : !full && 'border-line-strong hover:border-ink')}>

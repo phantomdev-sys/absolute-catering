@@ -5,7 +5,7 @@ import { site } from '@/content/site';
 import { home } from '@/content/home';
 import { heroImage, ownBrandBanner } from '@/content/images';
 import { currentSeason } from '@/content/seasonal-heroes';
-import { districts, radiusMiles } from '@/content/delivery';
+import { deliveryRounds } from '@/content/delivery';
 import { aisles } from '@/content/taxonomy';
 import { aisleCounts, getOwnBrand, getProducts } from '@/lib/catalogue';
 import { Container } from '@/components/ui/container';
@@ -104,16 +104,14 @@ export default async function HomePage() {
               {home.area.heading}
             </Heading>
             <p className="mt-3 text-lg text-ink-muted">{home.area.body}</p>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {districts
-                .filter((d) => d.miles <= radiusMiles)
-                .sort((a, b) => a.miles - b.miles)
-                .map((d) => (
-                  <li key={d.outcode} className="rounded-full border border-line-strong bg-ground px-3 py-1 text-sm font-medium">
-                    {d.town}
-                  </li>
-                ))}
-            </ul>
+            <dl className="mt-6 divide-y divide-line rounded-md border border-line bg-ground">
+              {deliveryRounds.map((r) => (
+                <div key={r.weekday} className="grid gap-x-4 px-4 py-2.5 sm:grid-cols-[6.5rem_1fr]">
+                  <dt className="font-semibold">{r.day}</dt>
+                  <dd className="text-ink-muted">{r.towns.map((t) => t.name).join(', ')}</dd>
+                </div>
+              ))}
+            </dl>
             <Link href="/delivery" className="mt-6 inline-flex min-h-11 items-center gap-1 font-semibold text-accent hover:underline">
               {home.area.link} <ArrowRight aria-hidden="true" className="size-4" />
             </Link>

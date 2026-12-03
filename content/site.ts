@@ -34,7 +34,7 @@ export const site: SiteConfig = {
   // The client's own line, from their shop banner.
   tagline: 'We have got it all',
   description:
-    'Fresh and frozen food, catering packaging and household essentials from our cash and carry in Omagh. Delivered within 30 miles, or ready to collect from the store.',
+    'Fresh and frozen food, catering packaging and household essentials from our cash and carry in Omagh. Delivered on our van rounds around Omagh, or ready to collect from the store.',
   // `||`, not `??`: Vercel creates detected env vars as empty strings.
   url: process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'http://localhost:3000',
   locale: 'en-GB',

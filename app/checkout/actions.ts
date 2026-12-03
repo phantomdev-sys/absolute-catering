@@ -4,7 +4,8 @@ import { serverClient } from '@/lib/supabase/server';
 import { adminClient } from '@/lib/supabase/admin';
 import { getProducts } from '@/lib/catalogue';
 import { isAgeRestricted, MINIMUM_AGE } from '@/lib/age-restricted';
-import { checkPostcode } from '@/lib/delivery';
+import { checkPostcode, dayList, ukWeekday } from '@/lib/delivery';
+import type { Weekday } from '@/content/delivery';
 import { deliveryChargePence, deliveryMinimumPence } from '@/content/delivery';
 import { siteOrigin } from '@/lib/origin';
 import { stripe } from '@/lib/stripe';
@@ -64,16 +65,20 @@ export async function startCheckout(input: CheckoutInput): Promise<CheckoutResul
   }
   const deliveryPence = input.fulfilment === 'delivery' ? deliveryChargePence : 0;
 
-  // 2. Delivery address must be inside the radius, checked here, not in the browser.
+  // 2. Delivery address must be on one of the van's rounds, checked here, not in the browser.
   let address: Record<string, unknown> | null = null;
+  let roundDays: Weekday[] = [];
+  let roundPostcode = '';
   if (input.fulfilment === 'delivery') {
     const a = input.address;
     if (!a?.line1?.trim() || !a.town?.trim() || !a.postcode?.trim()) return { error: 'Please complete your delivery address.' };
     const check = await checkPostcode(a.postcode);
     if (check.kind !== 'ok') return { error: 'We couldn’t check that postcode. Please check it and try again.' };
     if (!check.delivers) {
-      return { error: `${check.postcode} is about ${Math.round(check.miles)} miles away, outside our delivery area. Choose click & collect instead.` };
+      return { error: `${check.postcode} is outside our delivery rounds. Choose click & collect instead.` };
     }
+    roundDays = check.days;
+    roundPostcode = check.postcode;
     address = {
       line1: a.line1.trim(),
       line2: a.line2?.trim() || null,
@@ -100,9 +105,13 @@ export async function startCheckout(input: CheckoutInput): Promise<CheckoutResul
     }
   }
 
-  // 3. Slot: must match the fulfilment type; the hold is taken as the customer.
-  const { data: slot } = await admin.from('slots').select('id, type').eq('id', input.slotId).maybeSingle();
+  // 3. Slot: must match the fulfilment type and, for delivery, a day the van
+  // comes to this address; the hold is taken as the customer.
+  const { data: slot } = await admin.from('slots').select('id, type, starts_at').eq('id', input.slotId).maybeSingle();
   if (!slot || slot.type !== input.fulfilment) return { error: 'Please choose a slot.' };
+  if (input.fulfilment === 'delivery' && !roundDays.includes(ukWeekday(slot.starts_at))) {
+    return { error: `Our van doesn’t come to ${roundPostcode} on that day. We deliver there on ${dayList(roundDays, true)}.` };
+  }
   const { error: holdError } = await supabase.rpc('hold_slot', { p_slot: slot.id });
   if (holdError) {
     return { error: /full/.test(holdError.message) ? 'Sorry, that slot has just filled up. Please pick another.' : 'That slot is no longer available. Please pick another.' };
@@ -176,4 +185,19 @@ export async function startCheckout(input: CheckoutInput): Promise<CheckoutResul
 
   if (!session.url) return { error: 'Payment couldn’t be started. Please try again.' };
   return { url: session.url };
+}
+
+export type RoundCheck = { postcode: string; days: Weekday[] } | { error: string };
+
+/**
+ * Which days the van comes to a postcode, for the checkout form's slot list.
+ * Advisory only: startCheckout re-checks the address and the slot's day.
+ */
+export async function deliveryDaysForPostcode(postcode: string): Promise<RoundCheck> {
+  const check = await checkPostcode(postcode);
+  if (check.kind === 'ok') return { postcode: check.postcode, days: check.days };
+  if (check.kind === 'empty') return { error: '' };
+  if (check.kind === 'invalid') return { error: 'Please enter a full UK postcode, like BT78 5EJ.' };
+  if (check.kind === 'not-found') return { error: `We couldn’t find ${check.postcode}. Please check it.` };
+  return { error: 'We couldn’t check that postcode just now. Please try again.' };
 }

@@ -2,12 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { store, radiusMiles, mapTowns } from '@/content/delivery';
+import { store, mapTowns, deliveryRounds, roundRadiusMiles } from '@/content/delivery';
+import { roundAreas } from '@/lib/delivery-geo';
+import { cn } from '@/lib/cn';
 import { RadiusMap } from '@/components/delivery/radius-map';
 
 /**
- * The delivery area on a real map: the store, the 30-mile radius drawn as a
- * true circle on the ground, and the customer's postcode dropped as a pin.
+ * The delivery area on a real map: the store, the van's rounds drawn as true
+ * circles on the ground (15 miles around each round's towns, merged into one
+ * outline), a day picker that highlights one round, and the customer's
+ * postcode dropped as a pin. 3 Dec 2026: replaced the single 30-mile circle.
  *
  * Decided 26 Oct 2026 (Alex): MapLibre with OpenFreeMap tiles rather than
  * Google Maps. No API key, no billing, no cookies (so no consent banner), and
@@ -19,30 +23,21 @@ import { RadiusMap } from '@/components/delivery/radius-map';
  * (no WebGL, tiles blocked, JavaScript off), so the page never shows a hole.
  */
 
-type Pin = { lat: number; lng: number; label: string; delivers: boolean };
+export type Pin = { lat: number; lng: number; label: string; days: number[] };
 
 // "Liberty": OpenFreeMap's full-colour style (fields, water, roads), chosen
 // 27 Oct 2026 over the grey "positron" for a warmer, more local feel.
 const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 // Map paint needs literal colours, so read the theme tokens at runtime.
 const token = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-const KM = radiusMiles * 1.609344;
+const EMPTY: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
 
-/** A geodesic circle as a GeoJSON polygon (accurate at any latitude). */
-function circleRing(lat: number, lng: number, km: number, steps = 128): [number, number][] {
-  const R = 6371.0088;
-  const d = km / R;
-  const φ1 = (lat * Math.PI) / 180;
-  const λ1 = (lng * Math.PI) / 180;
-  const ring: [number, number][] = [];
-  for (let i = 0; i <= steps; i++) {
-    const θ = (i / steps) * 2 * Math.PI;
-    const φ2 = Math.asin(Math.sin(φ1) * Math.cos(d) + Math.cos(φ1) * Math.sin(d) * Math.cos(θ));
-    const λ2 = λ1 + Math.atan2(Math.sin(θ) * Math.sin(d) * Math.cos(φ1), Math.cos(d) - Math.sin(φ1) * Math.sin(φ2));
-    ring.push([(λ2 * 180) / Math.PI, (φ2 * 180) / Math.PI]);
-  }
-  return ring;
+/** Every [lng, lat] in a polygon or multipolygon, for fitting the view. */
+function coordsOf(f: GeoJSON.Feature<GeoJSON.Polygon | GeoJSON.MultiPolygon>): number[][] {
+  return f.geometry.type === 'Polygon' ? f.geometry.coordinates.flat() : f.geometry.coordinates.flat(2);
 }
+
+const dayName = (d: number) => deliveryRounds.find((r) => r.weekday === d)?.day ?? '';
 
 function markerEl(colour: string, size: number) {
   const el = document.createElement('div');
@@ -51,6 +46,8 @@ function markerEl(colour: string, size: number) {
 }
 
 export function DeliveryAreaMap({ pin, className }: { pin?: Pin; className?: string }) {
+  // 0 = every round; otherwise the weekday whose round is highlighted.
+  const [day, setDay] = useState<number>(0);
   const box = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLElement>(null);
   // MapLibre is a large download, so it's only fetched once the map is about
@@ -80,7 +77,7 @@ export function DeliveryAreaMap({ pin, className }: { pin?: Pin; className?: str
   const live = useRef<{ map: import('maplibre-gl').Map; bounds: import('maplibre-gl').LngLatBounds } | null>(null);
 
   // The map is built in a hidden box the size of the SVG; once it's shown at
-  // full height, resize and refit so the 30-mile circle fills the frame.
+  // full height, resize and refit so the rounds fill the frame.
   useEffect(() => {
     if (!ready || !live.current) return;
     live.current.map.resize();
@@ -99,12 +96,8 @@ export function DeliveryAreaMap({ pin, className }: { pin?: Pin; className?: str
         // Served from public/ (scripts/copy-maplibre-worker.mjs); MapLibre's own
         // relative worker URL doesn't survive bundling.
         maplibre.setWorkerUrl(`/vendor/maplibre/maplibre-gl-worker-${maplibre.getVersion()}.mjs`);
-        const ring = circleRing(store.lat, store.lng, KM);
-        const area: GeoJSON.Feature<GeoJSON.Polygon> = {
-          type: 'Feature',
-          properties: {},
-          geometry: { type: 'Polygon', coordinates: [ring] },
-        };
+        const area = roundAreas().all as GeoJSON.Feature<GeoJSON.Polygon | GeoJSON.MultiPolygon>;
+        const ring = coordsOf(area) as [number, number][];
         const BRAND = token('--color-brand');
         const ACCENT = token('--color-accent');
         const INK = token('--color-ink');
@@ -146,6 +139,10 @@ export function DeliveryAreaMap({ pin, className }: { pin?: Pin; className?: str
             source: 'area',
             paint: { 'line-color': ACCENT, 'line-width': 2.5, 'line-dasharray': [3, 2] },
           });
+          // The chosen day's round, drawn over the whole area.
+          map.addSource('day', { type: 'geojson', data: EMPTY });
+          map.addLayer({ id: 'day-fill', type: 'fill', source: 'day', paint: { 'fill-color': ACCENT, 'fill-opacity': 0.22 } });
+          map.addLayer({ id: 'day-edge', type: 'line', source: 'day', paint: { 'line-color': ACCENT, 'line-width': 3 } });
 
           // Our own town labels (content/delivery.ts): at the zoom that fits the
           // whole area the base map only names a few big towns. The base
@@ -229,11 +226,11 @@ export function DeliveryAreaMap({ pin, className }: { pin?: Pin; className?: str
             .addTo(map);
 
           if (pin) {
-            new maplibre.Marker({ color: pin.delivers ? ACCENT : INK })
+            new maplibre.Marker({ color: pin.days.length ? ACCENT : INK })
               .setLngLat([pin.lng, pin.lat])
               .setPopup(
                 new maplibre.Popup({ offset: 28, closeButton: false }).setText(
-                  `${pin.label}: ${pin.delivers ? 'we deliver here' : 'click & collect'}`,
+                  `${pin.label}: ${pin.days.length ? `we deliver here on ${pin.days.map(dayName).join(', ')}` : 'click & collect'}`,
                 ),
               )
               .addTo(map)
@@ -255,19 +252,61 @@ export function DeliveryAreaMap({ pin, className }: { pin?: Pin; className?: str
     };
   }, [pin, near]);
 
+  // Highlight the chosen day's round without rebuilding the map.
+  useEffect(() => {
+    const map = live.current?.map;
+    const src = map?.getSource('day') as import('maplibre-gl').GeoJSONSource | undefined;
+    if (!src) return;
+    const f = day ? roundAreas().byDay.get(day as never) : undefined;
+    src.setData(f ? (f as GeoJSON.Feature) : EMPTY);
+  }, [day, ready]);
+
   const summary = pin
-    ? `Map of our ${radiusMiles}-mile delivery area around Omagh, with ${pin.label} marked ${pin.delivers ? 'inside' : 'outside'} it.`
-    : `Map of our ${radiusMiles}-mile delivery area around our store in Omagh.`;
+    ? `Map of our delivery rounds around Omagh, with ${pin.label} marked ${pin.days.length ? `inside them (delivery on ${pin.days.map(dayName).join(', ')})` : 'outside them'}.`
+    : `Map of our delivery rounds: ${roundRadiusMiles} miles around the towns on each weekday's round.`;
+
+  const chip = (on: boolean) =>
+    cn(
+      'min-h-11 rounded-full border px-4 text-sm font-semibold',
+      on ? 'border-accent bg-accent text-accent-ink' : 'border-line-strong bg-ground hover:border-ink',
+    );
 
   return (
     <figure ref={frame} className={className ? `relative ${className}` : 'relative'}>
+      <div role="group" aria-label="Show a day’s delivery round" className="mb-3 flex flex-wrap gap-2">
+        <button type="button" aria-pressed={day === 0} onClick={() => setDay(0)} className={chip(day === 0)}>
+          All days
+        </button>
+        {deliveryRounds.map((r) => (
+          <button
+            key={r.weekday}
+            type="button"
+            aria-pressed={day === r.weekday}
+            onClick={() => setDay(r.weekday)}
+            className={chip(day === r.weekday)}
+          >
+            {r.day.slice(0, 3)}
+            {pin?.days.includes(r.weekday) && <span className="sr-only"> (your delivery day)</span>}
+            {pin?.days.includes(r.weekday) && <span aria-hidden="true"> ✓</span>}
+          </button>
+        ))}
+      </div>
+      {day !== 0 && (
+        <p className="mb-3 text-sm">
+          <strong>{dayName(day)}:</strong> within {roundRadiusMiles} miles of{' '}
+          {deliveryRounds.find((r) => r.weekday === day)!.towns.map((t) => t.name).join(', ')}
+        </p>
+      )}
       {/* The SVG version sits underneath until the real map has drawn. */}
-      {!ready && <RadiusMap pin={pin} />}
+      {ready && <p className="sr-only">{summary}</p>}
+      {!ready && <RadiusMap pin={pin} day={day} />}
       {!failed && (
+        // No role="img" here: MapLibre puts a focusable canvas inside, and an
+        // image can't contain a control (axe nested-interactive, register #70).
+        // The description is read from the sr-only line below instead.
         <div
           ref={box}
-          role="img"
-          aria-label={summary}
+          inert={!ready}
           className={
             ready
               ? 'h-[26rem] w-full overflow-hidden rounded-md border border-line md:h-[32rem]'
@@ -283,11 +322,11 @@ export function DeliveryAreaMap({ pin, className }: { pin?: Pin; className?: str
           </span>
           <span className="inline-flex items-center gap-2">
             <span aria-hidden="true" className="inline-block h-3 w-5 rounded-sm border-2 border-dashed border-accent bg-teal-soft" />
-            We deliver within {radiusMiles} miles
+            Our delivery rounds
           </span>
           {pin && (
             <span className="inline-flex items-center gap-2">
-              <span aria-hidden="true" className={`inline-block size-3.5 rounded-full ${pin.delivers ? 'bg-accent' : 'bg-ink'}`} />
+              <span aria-hidden="true" className={`inline-block size-3.5 rounded-full ${pin.days.length ? 'bg-accent' : 'bg-ink'}`} />
               {pin.label}
             </span>
           )}

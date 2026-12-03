@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { dayList } from '@/lib/delivery';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { currentUser } from '@/lib/auth';
@@ -122,8 +123,8 @@ export default async function AccountPage() {
                       </p>
                       <p className="mt-1 text-sm">
                         {a.deliveryEligible
-                          ? `We deliver here${a.miles != null ? ` (about ${Math.round(a.miles)} miles)` : ''}`
-                          : 'Outside our delivery area: click & collect'}
+                          ? `We deliver here on ${dayList(a.days, true)}`
+                          : 'Outside our delivery rounds: click & collect'}
                       </p>
                     </div>
                     <div className="flex gap-2">
