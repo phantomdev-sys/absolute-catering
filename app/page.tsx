@@ -3,16 +3,17 @@ import Link from 'next/link';
 import { ArrowRight, Gift, MapPin, Phone } from 'lucide-react';
 import { site } from '@/content/site';
 import { home } from '@/content/home';
-import { heroImage, ownBrandBanner } from '@/content/images';
+import { heroImage } from '@/content/images';
 import { currentSeason } from '@/content/seasonal-heroes';
-import { deliveryRounds } from '@/content/delivery';
 import { aisles } from '@/content/taxonomy';
-import { aisleCounts, getOwnBrand, getProducts } from '@/lib/catalogue';
+import { aisleCounts, getOwnBrand, getProducts, primaryPlacement } from '@/lib/catalogue';
 import { Container } from '@/components/ui/container';
 import { Heading } from '@/components/ui/heading';
-import { DeliveryAreaMap } from '@/components/delivery/delivery-area-map';
+import { RoundsExplorer } from '@/components/delivery/rounds-explorer';
 import { PostcodeForm } from '@/components/delivery/postcode-form';
 import { ProductGrid } from '@/components/shop/product-grid';
+import { ProductCard } from '@/components/shop/product-card';
+import { ProductCarousel } from '@/components/shop/product-carousel';
 
 // The hero changes by season (content/seasonal-heroes.ts), so re-render hourly.
 export const revalidate = 3600;
@@ -25,6 +26,17 @@ export default async function HomePage() {
   // Only products that are actually listed, so a hidden or renamed line never leaves a dead chip.
   const listed = new Set(products.map((p) => p.slug));
   const favourites = (season?.favourites?.items ?? []).filter((f) => listed.has(f.slug));
+  // The carousel: the season's own list in its order, else the Fresh aisle.
+  const bySlug = new Map(products.map((p) => [p.slug, p]));
+  const shelf = season?.carousel
+    ? {
+        ...season.carousel,
+        products: season.carousel.slugs.flatMap((s) => bySlug.get(s) ?? []),
+      }
+    : {
+        ...home.shelf,
+        products: products.filter((p) => primaryPlacement(p)?.aisle.slug === 'fresh').slice(0, 12),
+      };
 
   return (
     <>
@@ -95,28 +107,39 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* The signature: where the van goes. */}
+
+      {/* A shelf to browse straight away: the season's range, else the chiller. */}
+      {shelf.products.length > 0 && (
+        <section aria-labelledby="shelf-heading" className="border-b border-line py-section">
+          <Container width="wide">
+            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+              <div>
+                <p className={season ? 'text-sm font-bold uppercase tracking-[0.14em] text-festive' : 'text-sm font-bold uppercase tracking-[0.14em] text-brand'}>
+                  {shelf.eyebrow}
+                </p>
+                <Heading level={2} size="lg" id="shelf-heading" className="mt-2">
+                  {shelf.heading}
+                </Heading>
+              </div>
+              <Link href={shelf.link.href} className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent hover:underline">
+                {shelf.link.label} <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
+            </div>
+            <div className="mt-6">
+              <ProductCarousel label={shelf.heading}>
+                {shelf.products.map((p) => (
+                  <ProductCard key={p.slug} product={p} />
+                ))}
+              </ProductCarousel>
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {/* The signature: where the van goes, day by day. */}
       <section aria-labelledby="area-heading" className="border-b border-line bg-ground-subtle py-section">
-        <Container width="wide" className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.14em] text-brand">{home.area.eyebrow}</p>
-            <Heading level={2} size="lg" id="area-heading" className="mt-2">
-              {home.area.heading}
-            </Heading>
-            <p className="mt-3 text-lg text-ink-muted">{home.area.body}</p>
-            <dl className="mt-6 divide-y divide-line rounded-md border border-line bg-ground">
-              {deliveryRounds.map((r) => (
-                <div key={r.weekday} className="grid gap-x-4 px-4 py-2.5 sm:grid-cols-[6.5rem_1fr]">
-                  <dt className="font-semibold">{r.day}</dt>
-                  <dd className="text-ink-muted">{r.towns.map((t) => t.name).join(', ')}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link href="/delivery" className="mt-6 inline-flex min-h-11 items-center gap-1 font-semibold text-accent hover:underline">
-              {home.area.link} <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
-          </div>
-          <DeliveryAreaMap className="w-full" />
+        <Container width="wide">
+          <RoundsExplorer eyebrow={home.area.eyebrow} heading={home.area.heading} body={home.area.body} />
         </Container>
       </section>
 
@@ -180,16 +203,9 @@ export default async function HomePage() {
               {home.ownBrand.link(ownBrand.length)} <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
-          <div className="mt-8 grid gap-6 lg:grid-cols-[2fr_3fr]">
-            <Image
-              src={ownBrandBanner.src}
-              alt={ownBrandBanner.alt}
-              width={ownBrandBanner.width}
-              height={ownBrandBanner.height}
-              sizes="(min-width: 1024px) 38vw, 100vw"
-              className="h-full max-h-[34rem] w-full rounded-md object-cover"
-            />
-            <ProductGrid products={ownBrand.slice(0, 6)} variant="compact" />
+          {/* 3 Dec 2026 (Alex, canvas mock-up): a full grid of the range, two rows of four. */}
+          <div className="mt-8">
+            <ProductGrid products={ownBrand.slice(0, 8)} variant="four" />
           </div>
         </Container>
       </section>

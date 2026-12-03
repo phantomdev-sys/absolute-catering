@@ -14,9 +14,15 @@ export const home = {
   },
   area: {
     eyebrow: 'Where we deliver',
-    heading: 'Our van’s rounds, day by day',
-    body: 'Every weekday our refrigerated van runs a set round, from Omagh out to Enniskillen, Cookstown, Magherafelt and Castlederg. Check your postcode to see your delivery days, or order online and collect from the store.',
+    heading: 'Our van, five days a week',
+    body: 'Each weekday our refrigerated van runs a set round, 10am to 4pm. Point at the map, or pick your town, to see the days it comes to you.',
     link: 'Check your postcode',
+  },
+  // The homepage carousel outside a season (in season: content/seasonal-heroes.ts).
+  shelf: {
+    eyebrow: 'From our chiller',
+    heading: 'Fresh meat, bacon and cooked meats',
+    link: { href: '/shop/fresh', label: 'See the Fresh aisle' },
   },
   aisles: {
     heading: 'Shop by aisle',

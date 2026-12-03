@@ -13,15 +13,17 @@ export function ProductGrid({
 }: {
   products: Product[];
   priorityCount?: number;
-  /** 'compact' fits beside an image: at most three columns. */
-  variant?: 'full' | 'compact';
+  /** 'compact' fits beside an image: at most three columns. 'four': at most four (homepage). */
+  variant?: 'full' | 'compact' | 'four';
 }) {
   return (
     <ul
       className={
         variant === 'compact'
           ? 'grid grid-cols-2 gap-px self-start p-px md:grid-cols-3'
-          : 'grid grid-cols-2 gap-px p-px md:grid-cols-3 xl:grid-cols-5'
+          : variant === 'four'
+            ? 'grid grid-cols-2 gap-px p-px md:grid-cols-3 lg:grid-cols-4'
+            : 'grid grid-cols-2 gap-px p-px md:grid-cols-3 xl:grid-cols-5'
       }
     >
       {products.map((p, i) => (

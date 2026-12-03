@@ -40,7 +40,8 @@ Existing Supabase projects in the org that this build must NEVER touch: bowery-i
 - `docs/ARCHITECTURE-PLAN.md`: architecture and phases (approved 20 Oct 2026).
 - `docs/DESIGN-DIRECTIONS.md`: chosen direction (B · Within 30 Miles + A's label treatment) and the measured palette.
 - `content/taxonomy.ts`: aisles and shelves, mapped from the WooCommerce categories. Drives navigation AND the 301s (`lib/redirects.ts`, exported to `data/redirects/redirects.csv` by `npm run redirects:export`).
-- `content/delivery.ts`: the van's delivery rounds (one per weekday), the 15-mile radius, map towns, charge and minimum. `lib/delivery.ts` works out a postcode's days; `lib/delivery-geo.ts` draws the rounds.
+- `content/delivery.ts`: the van's delivery rounds (one per weekday), the 15-mile radius, map towns, charge and minimum. `lib/delivery.ts` works out a postcode's days. **After changing a round, a town on it or the radius, run `npm run delivery:map`**: it rebuilds the map shapes (`content/delivery-map.json` SVG paths, `public/maps/delivery-rounds.json` GeoJSON) from `scripts/build-delivery-map.ts`, clipped to dry land from `data/geo/omagh-area-base.json` (Natural Earth).
+- Delivery map (3 Dec 2026, Alex, from the canvas mock-up): `components/delivery/rounds-map.tsx` draws the rounds on the real MapLibre map as patches shaded by how many days a week the van comes; hover or tap for the days; Mon–Fri switch (`day-switch.tsx`); "week at a glance" mini maps; SVG outline fallback (`rounds-outline.tsx`). Homepage wraps it in `rounds-explorer.tsx` (town chips + week strip). Colours are the `--color-round-*` / `--color-map-*` tokens.
 - `lib/catalogue.ts`: product data access. Supabase when configured, the WooCommerce seed otherwise.
 - `supabase/migrations/`: schema, validated in PGlite, applied to `zlzdjentqmjjnxmojtko` on 20 Oct 2026.
 - `data/scrape/`: raw 20 Oct 2026 WooCommerce Store API dump. `data/seed/`: generated seed. `scripts/seed_from_wp.py` regenerates.

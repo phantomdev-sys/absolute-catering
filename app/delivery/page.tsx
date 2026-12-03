@@ -8,7 +8,7 @@ import { Container } from '@/components/ui/container';
 import { Heading } from '@/components/ui/heading';
 import { Breadcrumbs } from '@/components/shop/breadcrumbs';
 import { PostcodeForm } from '@/components/delivery/postcode-form';
-import { DeliveryAreaMap } from '@/components/delivery/delivery-area-map';
+import { RoundsMap } from '@/components/delivery/rounds-map';
 
 export const metadata: Metadata = {
   title: copy.title,
@@ -119,8 +119,9 @@ export default async function DeliveryPage({ searchParams }: Props) {
         </div>
 
         <div className="lg:sticky lg:top-6">
-          <DeliveryAreaMap
+          <RoundsMap
             pin={result.kind === 'ok' ? { lat: result.lat, lng: result.lng, label: result.postcode, days: result.days } : undefined}
+            mine={result.kind === 'ok' ? result.days : []}
           />
           <details className="mt-6 rounded-md border border-line">
             <summary className="flex min-h-11 cursor-pointer items-center px-4 font-semibold">{copy.townsHeading}</summary>

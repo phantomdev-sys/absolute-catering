@@ -31,6 +31,8 @@ export type SeasonalHero = {
   body?: string;
   /** Up to five product links shown as short chips under the copy. Slugs must exist. */
   favourites?: { heading: string; items: { slug: string; label: string }[] };
+  /** The homepage product carousel for the season, in this order. Hidden or unlisted slugs drop out. */
+  carousel?: { eyebrow: string; heading: string; link: { href: string; label: string }; slugs: string[] };
 };
 
 export const seasonalHeroes: SeasonalHero[] = [
@@ -60,6 +62,23 @@ export const seasonalHeroes: SeasonalHero[] = [
         { slug: 'ardo-brussels-sprouts-2-5kg', label: 'Brussels sprouts' },
         { slug: 'cocktail-sausages-20', label: 'Cocktail sausages' },
         { slug: '75-meter-aluminium-foil', label: 'Foil' },
+      ],
+    },
+    carousel: {
+      eyebrow: 'Christmas range',
+      heading: 'Everything for the big day',
+      link: { href: '/shop/seasonal', label: 'See the Christmas range' },
+      slugs: [
+        'turkey-ham-stuffing-6-pack',
+        'cooked-gammon-ham-sliced-500g',
+        'cooked-sliced-roast-beef-1kg',
+        'farmhouse-ham-sliced-500g',
+        'mc-cain-roast-potatoes',
+        'ardo-brussels-sprouts-2-5kg',
+        'cocktail-sausages-20',
+        'cooked-sliced-roast-beef-500g',
+        'turkey-trays',
+        '75-meter-aluminium-foil',
       ],
     },
   },

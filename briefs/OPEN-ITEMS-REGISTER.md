@@ -64,6 +64,8 @@ Last updated: 2026-11-06 · Open: 34 · Blocked: 3
 | 74 | Delivery capacity per day: set to 12 orders (assumption; old demo slots were 2 × 6). Confirm with Ciaran, then update `slot_templates.capacity` | Client | 2026-12-03 | Waiting | Data change only |
 | 75 | Single-day areas and the 6-day booking horizon: a customer on a one-day round (e.g. Cookstown, Wednesday) who orders on that weekday after the 22:00 cut-off the night before sees no slot until the next day (next week's run is 7 days out; card holds last ~7 days, so not extended) | Phantom | 2026-12-03 | Open | Revisit if customers report it; option: allow 7 days for delivery and capture on the morning |
 | 76 | Areas dropped from delivery by the rounds (3 Dec): Derry~Londonderry, Limavady, Dungiven, Claudy, Feeny, Belleek, Armagh. Ciaran to be told (update note) | Alex | 2026-12-03 | Waiting | Click & collect only there |
+| 77 | Heading font: Alex finds Barlow Condensed too serious. Four options on the design canvas (Alfa Slab One recommended, Lilita One, Bricolage Grotesque, Bowlby One); waiting on his pick | Alex | 2026-12-03 | Waiting | Body text stays Barlow |
+| 78 | Homepage carousel, Absolute Range grid and new delivery map built on branch `preview/homepage-rounds` for a Vercel preview; merge to main once Alex approves | Alex | 2026-12-03 | Waiting | |
 
 ## Resolved
 

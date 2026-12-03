@@ -18,13 +18,12 @@
     "check:screens": "node scripts/check-screens.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:perf": "node scripts/check-perf.mjs",
-    "verify": "npm run typecheck && npm run lint && npm run build && npm run check:contrast && npm run check:a11y && npm run check:screens && npm run check:links && npm run check:perf"
+    "verify": "npm run typecheck && npm run lint && npm run build && npm run check:contrast && npm run check:a11y && npm run check:screens && npm run check:links && npm run check:perf",
+    "delivery:map": "node --experimental-strip-types --no-warnings scripts/build-delivery-map.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.58.0",
-    "@turf/helpers": "^7.5.1",
-    "@turf/union": "^7.5.1",
     "framer-motion": "^12.43.0",
     "lucide-react": "^0.545.0",
     "maplibre-gl": "6.13.0",
@@ -37,12 +36,23 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
     "@tailwindcss/postcss": "^4.1.14",
+    "@turf/area": "^7.5.1",
+    "@turf/circle": "^7.5.1",
+    "@turf/difference": "^7.5.1",
+    "@turf/helpers": "^7.5.1",
+    "@turf/intersect": "^7.5.1",
+    "@turf/rewind": "^7.5.1",
+    "@turf/truncate": "^7.5.1",
+    "@turf/union": "^7.5.1",
+    "@types/d3-geo": "^3.1.1",
     "@types/node": "^22.18.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "d3-geo": "^3.1.1",
     "eslint": "^9.37.0",
     "eslint-config-next": "^16.0.0",
     "playwright": "^1.56.0",
+    "polylabel": "^2.1.0",
     "tailwindcss": "^4.1.14",
     "typescript": "^5.9.0"
   }
