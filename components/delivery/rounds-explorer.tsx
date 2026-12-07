@@ -1,10 +1,12 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { DayList } from './day-list';
 import { PostcodeForm } from './postcode-form';
 import { RoundsMap } from './rounds-map';
 import { TownTable } from './town-table';
+import { townDays } from './rounds-style';
 
 /**
  * Homepage "where we deliver" (7 Dec 2026 design): the five rounds listed
@@ -34,13 +36,9 @@ export function RoundsExplorer({ eyebrow, heading, body }: { eyebrow: string; he
         <RoundsMap day={day} onDay={setDay} town={town} onTown={setTown} />
       </div>
 
-      <section aria-labelledby="towns-heading" className="mt-14">
-        <h3 id="towns-heading" className="text-2xl font-bold">Find your town</h3>
-        <p className="mt-1 text-ink-muted">Every town and village on our rounds, and the days the van comes. Not listed? Check your postcode.</p>
-        <div className="mt-5">
-          <TownTable day={day} onTown={setTown} />
-        </div>
-      </section>
+      <TownsDisclosure note="Not listed? Check your postcode.">
+        <TownTable day={day} onTown={setTown} />
+      </TownsDisclosure>
     </>
   );
 }
@@ -66,13 +64,34 @@ export function RoundsPage({
           <RoundsMap day={day} onDay={setDay} town={town} onTown={setTown} pin={pin} chips />
         </div>
       </div>
-      <section aria-labelledby="towns-heading" className="mt-14">
-        <h2 id="towns-heading" className="text-2xl font-bold">Find your town</h2>
-        <p className="mt-1 text-ink-muted">Every town and village on our rounds, and the days the van comes.{pin?.days.length ? ' Your days are ringed.' : ''}</p>
-        <div className="mt-5">
-          <TownTable day={day} onTown={setTown} mine={pin?.days} />
-        </div>
-      </section>
+      <TownsDisclosure note={pin?.days.length ? 'Your days are ringed.' : 'Not listed? Check your postcode.'}>
+        <TownTable day={day} onTown={setTown} mine={pin?.days} />
+      </TownsDisclosure>
     </>
+  );
+}
+
+/**
+ * "Find your town", folded away under the map until someone opens it
+ * (7 Dec 2026, Alex). A native <details>, so it works without JavaScript and
+ * the browser's find-in-page opens it.
+ */
+function TownsDisclosure({ note, children }: { note: string; children: ReactNode }) {
+  const count = townDays.filter((t) => t.days.length).length;
+  return (
+    <details className="group mt-12 rounded-lg border border-line bg-ground">
+      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 px-5 py-4 hover:bg-ground-subtle [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0 flex-1">
+          <span className="block text-xl font-bold">Find your town</span>
+          <span className="block text-sm text-ink-muted">
+            All {count} towns and villages on our rounds, with the days the van comes. {note}
+          </span>
+        </span>
+        <span className="shrink-0 text-sm font-semibold text-accent group-open:hidden">Show all towns</span>
+        <span className="hidden shrink-0 text-sm font-semibold text-accent group-open:inline">Hide</span>
+        <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-accent transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+      </summary>
+      <div className="border-t border-line px-5 pt-2 pb-5">{children}</div>
+    </details>
   );
 }
