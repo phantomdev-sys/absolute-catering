@@ -79,19 +79,22 @@ export function RoundsPage({
 function TownsDisclosure({ note, children }: { note: string; children: ReactNode }) {
   const count = townDays.filter((t) => t.days.length).length;
   return (
-    <details className="group mt-12 rounded-lg border border-line bg-ground">
-      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 px-5 py-4 hover:bg-ground-subtle [&::-webkit-details-marker]:hidden">
-        <span className="min-w-0 flex-1">
-          <span className="block text-xl font-bold">Find your town</span>
-          <span className="block text-sm text-ink-muted">
+    <details className="group mt-12 overflow-hidden rounded-lg border border-brand bg-ground">
+      {/* The bar in the brand plum with white text, the button in the brand teal (7 Dec 2026, Alex). */}
+      <summary className="flex min-h-16 cursor-pointer list-none flex-wrap items-center gap-x-4 gap-y-3 bg-brand px-5 py-4 text-brand-ink focus-visible:outline-focus-inverse focus-visible:-outline-offset-4 [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0 flex-1 basis-64">
+          <span className="block font-display text-2xl">Find your town</span>
+          <span className="mt-1 block text-sm text-brand-ink/85">
             All {count} towns and villages on our rounds, with the days the van comes. {note}
           </span>
         </span>
-        <span className="shrink-0 text-sm font-semibold text-link group-open:hidden">Show all towns</span>
-        <span className="hidden shrink-0 text-sm font-semibold text-link group-open:inline">Hide</span>
-        <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-link transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+        <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink transition-colors group-hover:bg-accent-hover motion-reduce:transition-none">
+          <span className="group-open:hidden">Show all towns</span>
+          <span className="hidden group-open:inline">Hide towns</span>
+          <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+        </span>
       </summary>
-      <div className="border-t border-line px-5 pt-2 pb-5">{children}</div>
+      <div className="px-5 pt-2 pb-5">{children}</div>
     </details>
   );
 }

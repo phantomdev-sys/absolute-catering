@@ -36,7 +36,10 @@ export function AisleTiles({ aisles, counts }: { aisles: Aisle[]; counts: Record
                   fill
                   sizes={a.slug === 'fresh' ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw'}
                   priority={i === 0}
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
+                  className={cn(
+                    'object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none',
+                    'className' in tile && tile.className,
+                  )}
                 />
               ) : tile ? (
                 <span aria-hidden="true" className="absolute inset-0 grid grid-cols-3 gap-px bg-ink">
@@ -53,7 +56,8 @@ export function AisleTiles({ aisles, counts }: { aisles: Aisle[]; counts: Record
                   ))}
                 </span>
               ) : null}
-              <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/35 to-transparent" />
+              {/* Shade only the bottom, behind the name, so the photo stays bright (7 Dec 2026, Alex). */}
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent" />
               <span className="relative flex items-end justify-between gap-3 p-5">
                 <span className="min-w-0">
                   <span className={cn('block font-display leading-none', a.slug === 'fresh' ? 'text-4xl lg:text-5xl' : 'text-3xl')}>{a.name}</span>

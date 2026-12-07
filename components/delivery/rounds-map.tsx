@@ -12,7 +12,9 @@ import { dayColour, dayInk, dayName, dayPie, dayShort, drawnPoint, labelLeft, re
  * The delivery rounds on a real map (MapLibre + OpenFreeMap's coloured
  * "liberty" style), 7 Dec 2026 design (Alex, canvas "new direction"):
  *
- * - the delivery area hatched inside a dashed edge, Northern Ireland only;
+ * - the delivery area tinted the brand teal inside a dashed edge (7 Dec 2026,
+ *   Alex: a clear tint, not hatching, so the coloured map shows through),
+ *   Northern Ireland only;
  *   the Republic greyed out ("no delivery");
  * - round towns as stops, each marker split into the colours of its days;
  * - pick a day: that day's area outlined and tinted in its colour, its towns
@@ -50,26 +52,6 @@ function inside(pt: [number, number], f: GeoJSON.Feature<GeoJSON.Polygon | GeoJS
     return c;
   };
   return polys.some((rings) => inRing(rings[0]!) && !rings.slice(1).some(inRing));
-}
-
-/** A small diagonal hatch, drawn once for the delivery area's fill pattern. */
-function hatchImage(ink: string): ImageData {
-  const size = 8;
-  const c = document.createElement('canvas');
-  c.width = c.height = size;
-  const g = c.getContext('2d')!;
-  g.strokeStyle = ink;
-  g.globalAlpha = 0.11;
-  g.lineWidth = 1.1;
-  g.beginPath();
-  g.moveTo(0, size);
-  g.lineTo(size, 0);
-  g.moveTo(-size / 2, size / 2);
-  g.lineTo(size / 2, -size / 2);
-  g.moveTo(size / 2, size * 1.5);
-  g.lineTo(size * 1.5, size / 2);
-  g.stroke();
-  return g.getImageData(0, 0, size, size);
 }
 
 export function RoundsMap({
@@ -134,6 +116,8 @@ export function RoundsMap({
         if (cancelled || !box.current) return;
         maplibre.setWorkerUrl(`/vendor/maplibre/maplibre-gl-worker-${maplibre.getVersion()}.mjs`);
         const INK = resolve('var(--color-ink)');
+        const TEAL = resolve('var(--color-accent)');
+        const EDGE = resolve('var(--color-link)');
         const bounds = new maplibre.LngLatBounds();
         const walk = (c: unknown): void => {
           if (Array.isArray(c) && typeof c[0] === 'number') bounds.extend(c as [number, number]);
@@ -169,16 +153,15 @@ export function RoundsMap({
             if (l.type === 'symbol' && /place|label/.test(l.id) && !/country|continent/.test(l.id)) map.setLayoutProperty(l.id, 'visibility', 'none');
           }
           const firstLabel = layers.find((l) => l.type === 'symbol')?.id;
-          map.addImage('rounds-hatch', hatchImage(INK), { pixelRatio: 1 });
 
           map.addSource('roi', { type: 'geojson', data: geo.roi });
           map.addLayer({ id: 'roi', type: 'fill', source: 'roi', paint: { 'fill-color': resolve('var(--color-map-outside)'), 'fill-opacity': 0.95 } }, firstLabel);
           map.addSource('area', { type: 'geojson', data: geo.outline });
-          map.addLayer({ id: 'area-hatch', type: 'fill', source: 'area', paint: { 'fill-pattern': 'rounds-hatch' } }, firstLabel);
+          map.addLayer({ id: 'area-tint', type: 'fill', source: 'area', paint: { 'fill-color': TEAL, 'fill-opacity': 0.2 } }, firstLabel);
           map.addSource('day', { type: 'geojson', data: EMPTY });
           map.addLayer({ id: 'day-fill', type: 'fill', source: 'day', paint: { 'fill-color': INK, 'fill-opacity': 0.13 } }, firstLabel);
           map.addLayer({ id: 'day-edge', type: 'line', source: 'day', paint: { 'line-color': INK, 'line-width': 2.5 }, layout: { 'line-join': 'round' } }, firstLabel);
-          map.addLayer({ id: 'area-edge', type: 'line', source: 'area', paint: { 'line-color': INK, 'line-width': 1.4, 'line-dasharray': [3, 2.5], 'line-opacity': 0.8 } }, firstLabel);
+          map.addLayer({ id: 'area-edge', type: 'line', source: 'area', paint: { 'line-color': EDGE, 'line-width': 1.8, 'line-dasharray': [3, 2], 'line-opacity': 0.9 } }, firstLabel);
 
           // Round towns as stops, reference towns as grey dots. Real DOM
           // markers so the colours are the theme's and hover is simple.
@@ -252,7 +235,8 @@ export function RoundsMap({
       l.map.setPaintProperty('day-fill', 'fill-color', c);
       l.map.setPaintProperty('day-edge', 'line-color', c);
     }
-    l.map.setPaintProperty('area-edge', 'line-opacity', day ? 0.35 : 0.8);
+    l.map.setPaintProperty('area-edge', 'line-opacity', day ? 0.35 : 0.9);
+    l.map.setPaintProperty('area-tint', 'fill-opacity', day ? 0.07 : 0.2);
     for (const t of townDays) {
       const el = l.markers.get(t.name);
       if (!el || !t.hub) continue;
@@ -362,10 +346,10 @@ export function RoundsMap({
         </div>
         <figcaption className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line px-4 py-3 text-[0.8125rem] text-ink-muted">
           <span className="inline-flex items-center gap-2">
-            <svg width="26" height="10" aria-hidden="true">
-              <line x1="0" y1="5" x2="26" y2="5" stroke="var(--color-ink)" strokeWidth="1.5" strokeDasharray="4 3" />
+            <svg width="26" height="14" aria-hidden="true">
+              <rect x="1" y="1" width="24" height="12" rx="2" fill="var(--color-accent)" fillOpacity="0.3" stroke="var(--color-link)" strokeWidth="1.5" strokeDasharray="4 3" />
             </svg>
-            Edge of our delivery area
+            Our delivery area
           </span>
           <span className="inline-flex items-center gap-2">
             <i aria-hidden="true" className="inline-block size-3.5 rounded-full" style={{ background: dayPie([1, 4, 5]) }} />

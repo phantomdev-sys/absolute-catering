@@ -5,7 +5,7 @@ import { dayColour, dayPie, labelLeft, referenceTowns, roundShapes as s, townDay
  * The rounds drawn over a plain outline of Northern Ireland, the loughs and
  * the border (Natural Earth): shows while the live map loads and stays if it
  * can't (no WebGL, tiles blocked). Same marks as the live map: the delivery
- * area hatched inside a dashed edge, the chosen day's area in its colour, and
+ * area tinted teal inside a dashed edge, the chosen day's area in its colour, and
  * the round towns as stops in their days' colours.
  */
 export function RoundsDrawn({
@@ -24,18 +24,13 @@ export function RoundsDrawn({
   return (
     <div className="relative aspect-[720/560] w-full" style={{ background: 'var(--color-map-water)' }}>
       <svg viewBox={`0 0 ${s.width} ${s.height}`} preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden="true">
-        <defs>
-          <pattern id="rounds-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <line x1="0" y1="0" x2="0" y2="7" stroke="var(--color-ink)" strokeWidth="1.1" strokeOpacity="0.09" />
-          </pattern>
-        </defs>
         <path d={s.roi} fill="var(--color-map-outside)" stroke="var(--color-map-coast)" strokeWidth={0.8} />
         <path d={s.ni} fill="var(--color-map-land)" stroke="var(--color-map-coast)" strokeWidth={0.8} />
-        <path d={s.outline} fill="url(#rounds-hatch)" />
+        <path d={s.outline} fill="var(--color-accent)" fillOpacity={day ? 0.07 : 0.2} />
         {dayPath && <path d={dayPath} fill={dayColour(day)} fillOpacity={0.13} stroke={dayColour(day)} strokeWidth={2.5} strokeLinejoin="round" />}
         <path d={s.lakes} fill="var(--color-map-water)" stroke="var(--color-map-coast)" strokeWidth={0.8} />
         <path d={s.border} fill="none" stroke="var(--color-map-border)" strokeWidth={1} strokeDasharray="5 4" />
-        <path d={s.outline} fill="none" stroke="var(--color-ink)" strokeWidth={1.4} strokeDasharray="5 4" strokeOpacity={day ? 0.35 : 0.8} />
+        <path d={s.outline} fill="none" stroke="var(--color-link)" strokeWidth={1.8} strokeDasharray="5 3" strokeOpacity={day ? 0.35 : 0.9} />
       </svg>
       <span className="pointer-events-none absolute bottom-[3%] left-[3%] text-xs italic text-ink-muted">Republic of Ireland · no delivery</span>
 

@@ -35,9 +35,10 @@ export const ownBrandBanner: Banner = {
  * aisles without a store photo a row of three of the shop's own pack photos
  * from that aisle, until proper photos are chosen (register #80).
  */
-export type AisleTile = { photo: Banner } | { packs: string[] };
+/** `className` tunes one photo on its tile (focus point, brightness). */
+export type AisleTile = { photo: Banner; className?: string } | { packs: string[] };
 export const aisleTiles: Record<string, AisleTile> = {
-  fresh: { photo: { src: '/images/store/chilled-counter.webp', alt: 'Cooked meats and kebabs in the chilled counter at the store', width: 1060, height: 1074 } },
+  fresh: { photo: { src: '/images/store/chilled-counter.webp', alt: 'Cooked meats and kebabs in the chilled counter at the store', width: 1060, height: 1074 }, className: 'object-[50%_42%] brightness-115 saturate-125 contrast-105' },
   frozen: { photo: { src: '/images/store/freezer-aisle.webp', alt: 'The freezer aisle at the store', width: 1044, height: 766 } },
   household: { photo: { src: '/images/store/household-aisle.webp', alt: 'The household aisle at the store', width: 900, height: 1200 } },
   seasonal: {
