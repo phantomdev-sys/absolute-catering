@@ -56,9 +56,12 @@ export function RoundsMap({
   onDay,
   onFocus,
   mine = [],
+  glance = true,
   className,
 }: {
   pin?: Pin;
+  /** Show "the week at a glance" under the map (the homepage puts it full width instead). */
+  glance?: boolean;
   /** Controlled day (0 = every round); leave out to let the map keep its own. */
   day?: number;
   onDay?: (day: number) => void;
@@ -346,26 +349,39 @@ export function RoundsMap({
         </figcaption>
       </figure>
 
-      <h3 className="mt-8 text-base font-bold">The week at a glance</h3>
-      <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {glance && <WeekGlance day={day} onDay={setDay} mine={mine} className="mt-8" />}
+    </div>
+  );
+}
+
+/** "The week at a glance": one small map per weekday; click one to show that round. */
+export function WeekGlance({ day, onDay, mine = [], className }: { day: number; onDay: (d: number) => void; mine?: number[]; className?: string }) {
+  return (
+    <div className={className}>
+      <h3 className="text-lg font-bold">The week at a glance</h3>
+      <p className="mt-1 text-sm text-ink-muted">Each card is one day&rsquo;s round: the towns the van visits, and the area around them it covers. Pick one to see it on the map.</p>
+      <ul className="mt-4 grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
         {deliveryRounds.map((r) => {
           const on = day === r.weekday;
+          const yours = mine.includes(r.weekday);
           return (
             <li key={r.weekday}>
               <button
                 type="button"
                 aria-pressed={on}
-                onClick={() => setDay(on ? 0 : r.weekday)}
+                onClick={() => onDay(on ? 0 : r.weekday)}
                 className={cn(
-                  'flex size-full flex-col gap-1.5 rounded-md border bg-ground p-2 text-left transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-line-strong motion-reduce:hover:translate-y-0',
+                  'flex size-full flex-col gap-2 rounded-md border bg-ground p-2.5 text-left transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-line-strong motion-reduce:hover:translate-y-0',
                   on ? 'border-brand shadow-[0_0_0_2px_var(--color-brand)]' : 'border-line',
-                  mine.includes(r.weekday) && 'bg-round-mine',
+                  yours && 'bg-round-mine',
                 )}
               >
                 <DayMini day={r.weekday} />
-                <span className="font-display text-xl leading-none">{r.day}</span>
-                <span className="text-xs leading-snug text-ink-muted">{r.towns.map((t) => t.name).join(', ')}</span>
-                {mine.includes(r.weekday) && <span className="text-xs font-semibold text-brand">Your delivery day</span>}
+                <span className="flex items-baseline justify-between gap-2 px-0.5">
+                  <span className="font-display text-2xl leading-none">{r.day}</span>
+                  <span className="text-xs text-ink-muted">10am–4pm</span>
+                </span>
+                {yours && <span className="px-0.5 text-xs font-semibold text-brand">Your delivery day</span>}
               </button>
             </li>
           );

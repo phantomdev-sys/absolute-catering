@@ -5,7 +5,7 @@ import { deliveryRounds, mapTowns } from '@/content/delivery';
 import { deliveryDaysFor } from '@/lib/delivery';
 import { cn } from '@/lib/cn';
 import { PostcodeForm } from './postcode-form';
-import { RoundsMap, type RoundsFocus } from './rounds-map';
+import { RoundsMap, WeekGlance, type RoundsFocus } from './rounds-map';
 import { dayName, dayShort } from './rounds-style';
 
 /**
@@ -99,7 +99,8 @@ export function RoundsExplorer({ eyebrow, heading, body }: { eyebrow: string; he
         </div>
       </div>
 
-      <RoundsMap day={day} onDay={setDay} onFocus={setHover} mine={days} />
+      <RoundsMap day={day} onDay={setDay} onFocus={setHover} mine={days} glance={false} />
+      <WeekGlance day={day} onDay={setDay} mine={days} className="lg:col-span-2" />
     </div>
   );
 }

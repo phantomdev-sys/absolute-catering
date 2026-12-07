@@ -1,3 +1,4 @@
+import { deliveryRounds } from '@/content/delivery';
 import { borderColour, coastColour, edgeColour, landColour, patchFill, roundShapes as s, waterColour } from './rounds-style';
 
 /**
@@ -66,18 +67,64 @@ export function RoundsOutline({
   );
 }
 
-/** A small map of one day's round, for "the week at a glance". */
+/**
+ * Where each round town's name sits on the mini maps, so close neighbours
+ * (Augher and Clogher, Omagh and Loughmacrory) don't overprint. Default: right.
+ */
+const MINI_LABEL: Record<string, 'left' | 'above' | 'below'> = {
+  Augher: 'above',
+  Clogher: 'below',
+  Loughmacrory: 'above',
+  Drumquin: 'left',
+  Castlederg: 'left',
+  Newtownstewart: 'above',
+  Trillick: 'left',
+  Magherafelt: 'above',
+};
+
+/**
+ * A small map of one day's round, for "the week at a glance": the whole
+ * delivery area faintly for context, that day's area outlined in purple, and
+ * the towns on the round named.
+ */
 export function DayMini({ day }: { day: number }) {
-  const [sx = 0, sy = 0] = s.store;
-  const cx = (sx / 100) * s.width;
-  const cy = (sy / 100) * s.height;
+  const round = deliveryRounds.find((r) => r.weekday === day);
+  const stops = (round?.towns ?? []).flatMap((t) => {
+    const p = s.towns.find((x) => x.name === t.name);
+    return p ? [{ name: t.name, x: (p.x / 100) * s.width, y: (p.y / 100) * s.height, side: MINI_LABEL[t.name] }] : [];
+  });
   return (
-    <svg viewBox="100 55 590 480" className="block h-auto w-full rounded-sm" style={{ background: waterColour }} aria-hidden="true">
+    <svg viewBox="72 56 618 482" className="block h-auto w-full rounded-sm" style={{ background: waterColour }} aria-hidden="true">
       <path d={s.land} fill={landColour} stroke={coastColour} strokeWidth={2} />
-      <path d={s.outline} fill="none" stroke="var(--color-round-2)" strokeWidth={3} strokeDasharray="6 5" />
-      <path d={(s.days as Record<string, string>)[String(day)]} fill="var(--color-brand)" fillOpacity={0.85} />
-      <circle cx={cx} cy={cy} r={9} fill="var(--color-ground)" />
-      <circle cx={cx} cy={cy} r={5.5} fill="var(--color-ink)" />
+      <path d={s.outline} fill="var(--color-round-1)" fillOpacity={0.5} stroke="var(--color-round-2)" strokeWidth={2.5} strokeDasharray="7 6" />
+      <path d={s.lakes} fill={waterColour} />
+      <path
+        d={(s.days as Record<string, string>)[String(day)]}
+        fill="var(--color-round-picked)"
+        fillOpacity={0.3}
+        stroke="var(--color-brand)"
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
+      {stops.map((t) => (
+        <g key={t.name}>
+          <circle cx={t.x} cy={t.y} r={9} fill="var(--color-brand)" stroke="var(--color-ground)" strokeWidth={4} />
+          <text
+            x={t.side === 'left' ? t.x - 15 : t.side ? t.x : t.x + 15}
+            y={t.side === 'above' ? t.y - 17 : t.side === 'below' ? t.y + 34 : t.y + 9}
+            textAnchor={t.side === 'left' ? 'end' : t.side ? 'middle' : 'start'}
+            fontSize={27}
+            fontWeight={700}
+            fill="var(--color-ink)"
+            stroke="var(--color-ground)"
+            strokeWidth={6}
+            strokeLinejoin="round"
+            paintOrder="stroke"
+          >
+            {t.name}
+          </text>
+        </g>
+      ))}
     </svg>
   );
 }
