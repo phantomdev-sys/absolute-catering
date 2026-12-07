@@ -51,19 +51,21 @@
   --color-sticker-edge: #e30613;
   --color-sticker-face: #ffe600;
 
-  /* Delivery rounds map (3 Dec 2026): areas shaded by how many days a week
-     the van comes, light to dark teal; one picked day in purple. */
-  --color-round-1: #cdeef0;
-  --color-round-2: #8fd3d7;
-  --color-round-3: #3aa7ae;
-  --color-round-4: #0b6f77;
-  --color-round-picked: #7a4a86;
-  --color-round-muted: #e2ecee;
-  --color-round-mine: #f4eef6;
-  --color-map-land: #f7f5f2;
-  --color-map-water: #dcebf1;
-  --color-map-coast: #b9c9d0;
-  --color-map-border: #8a8290;
+  /* Delivery rounds (7 Dec 2026, Alex): one strong colour per weekday,
+     used on the map, the day list and the town table. Thursday's amber
+     takes ink text; the others take white (day-ink). */
+  --color-day-mon: #612f6d;
+  --color-day-tue: #00747c;
+  --color-day-wed: #c8102e;
+  --color-day-thu: #d97706;
+  --color-day-fri: #2459b8;
+  --color-day-ink: #ffffff;
+  /* The drawn map: NI land white, the Republic warm grey (no delivery). */
+  --color-map-land: #ffffff;
+  --color-map-outside: #ebe8e3;
+  --color-map-water: #dfe5e8;
+  --color-map-coast: #b9c1c6;
+  --color-map-border: #8c959b;
 
   /* Notices, e.g. data still awaiting the client */
   --color-notice: #fdf1d6;
@@ -113,6 +115,16 @@
    notice-line on notice : 3
    festive-ink on festive : 4.5
    ink on sticker-face : 4.5
+   day-ink on day-mon : 4.5
+   day-ink on day-tue : 4.5
+   day-ink on day-wed : 4.5
+   ink on day-thu : 4.5
+   day-ink on day-fri : 4.5
+   day-mon on ground : 3
+   day-tue on ground : 3
+   day-wed on ground : 3
+   day-thu on ground : 3
+   day-fri on ground : 3
 */
 
 :root {
@@ -328,3 +340,22 @@
 .hero[data-season='christmas'] .hero-card :focus-visible {
   outline-color: var(--color-focus);
 }
+
+/* Delivery rounds map: town stops as MapLibre DOM markers (rounds-map.tsx). */
+.rounds-stop { display: flex; align-items: center; gap: 6px; cursor: pointer; transition: opacity 0.25s ease; }
+.rounds-stop__dot { width: 18px; height: 18px; border-radius: 9999px; border: 3px solid var(--color-ground); box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); transition: scale 0.25s ease; flex: none; }
+.rounds-stop__label { font: 600 13.5px/1 var(--font-body); color: var(--color-ink); white-space: nowrap; text-shadow: 0 0 2px var(--color-ground), 0 0 3px var(--color-ground), 0 0 5px var(--color-ground); }
+.rounds-stop.is-big .rounds-stop__dot { scale: 1.3; }
+.rounds-stop.is-faint { opacity: 0.25; }
+.rounds-stop--ref { cursor: default; pointer-events: none; }
+.rounds-stop--left { flex-direction: row-reverse; }
+.rounds-stop--ref .rounds-stop__dot { width: 7px; height: 7px; border: 0; box-shadow: none; background: var(--color-ink-muted); margin: 0 5.5px; }
+.rounds-stop--ref .rounds-stop__label { font-weight: 500; font-size: 12.5px; color: var(--color-ink-muted); }
+.rounds-store { display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.rounds-store span { position: absolute; left: 30px; top: 2px; font: 700 14px/1 var(--font-body); color: var(--color-brand); white-space: nowrap; text-shadow: 0 0 2px var(--color-ground), 0 0 3px var(--color-ground), 0 0 5px var(--color-ground); }
+@media (max-width: 40rem) {
+  .rounds-stop__dot { width: 14px; height: 14px; border-width: 2px; }
+  .rounds-stop__label { font-size: 11.5px; }
+  .rounds-stop--ref .rounds-stop__label { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .rounds-stop, .rounds-stop__dot { transition: none; } }

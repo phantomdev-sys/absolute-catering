@@ -137,7 +137,7 @@ export default async function HomePage() {
       )}
 
       {/* The signature: where the van goes, day by day. */}
-      <section aria-labelledby="area-heading" className="border-b border-line bg-ground-subtle py-section">
+      <section aria-labelledby="area-heading" className="border-b border-line bg-ground py-section">
         <Container width="wide">
           <RoundsExplorer eyebrow={home.area.eyebrow} heading={home.area.heading} body={home.area.body} />
         </Container>

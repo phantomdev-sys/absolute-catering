@@ -8,7 +8,7 @@ import { Container } from '@/components/ui/container';
 import { Heading } from '@/components/ui/heading';
 import { Breadcrumbs } from '@/components/shop/breadcrumbs';
 import { PostcodeForm } from '@/components/delivery/postcode-form';
-import { RoundsMap } from '@/components/delivery/rounds-map';
+import { RoundsPage } from '@/components/delivery/rounds-explorer';
 
 export const metadata: Metadata = {
   title: copy.title,
@@ -32,8 +32,9 @@ export default async function DeliveryPage({ searchParams }: Props) {
     <Container width="wide" className="py-8 md:py-10">
       <Breadcrumbs items={[{ href: '/', label: 'Home' }, { label: copy.title }]} />
 
-      <div className="mt-6 grid items-start gap-10 lg:grid-cols-2 [&>*]:min-w-0">
-        <div>
+      <RoundsPage
+        pin={result.kind === 'ok' ? { lat: result.lat, lng: result.lng, label: result.postcode, days: result.days } : undefined}
+      >
           <Heading level={1} size="lg">
             {copy.title}
           </Heading>
@@ -89,25 +90,6 @@ export default async function DeliveryPage({ searchParams }: Props) {
             )}
           </div>
 
-          <section aria-labelledby="rounds-heading" className="mt-10">
-            <h2 id="rounds-heading" className="text-xl font-semibold">{copy.roundsHeading}</h2>
-            <p className="mt-1 text-ink-muted">{copy.roundsNote(roundRadiusMiles)}</p>
-            <dl className="mt-4 divide-y divide-line rounded-md border border-line">
-              {deliveryRounds.map((r) => (
-                <div
-                  key={r.weekday}
-                  className={`grid gap-1 px-4 py-3 sm:grid-cols-[7.5rem_1fr] ${result.kind === 'ok' && result.days.includes(r.weekday) ? 'bg-teal-soft' : ''}`}
-                >
-                  <dt className="font-semibold">
-                    {r.day}
-                    {result.kind === 'ok' && result.days.includes(r.weekday) && <span className="sr-only"> (your delivery day)</span>}
-                  </dt>
-                  <dd>{r.towns.map((t) => t.name).join(', ')}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-
           <dl className="mt-10 divide-y divide-line border-y border-line">
             {copy.details.map((d) => (
               <div key={d.heading} className="py-5">
@@ -116,40 +98,7 @@ export default async function DeliveryPage({ searchParams }: Props) {
               </div>
             ))}
           </dl>
-        </div>
-
-        <div className="lg:sticky lg:top-6">
-          <RoundsMap
-            pin={result.kind === 'ok' ? { lat: result.lat, lng: result.lng, label: result.postcode, days: result.days } : undefined}
-            mine={result.kind === 'ok' ? result.days : []}
-          />
-          <details className="mt-6 rounded-md border border-line">
-            <summary className="flex min-h-11 cursor-pointer items-center px-4 font-semibold">{copy.townsHeading}</summary>
-            <table className="w-full table-fixed text-sm">
-              <caption className="sr-only">Delivery days for towns and villages around our rounds, measured to the centre of each</caption>
-              <thead>
-                <tr className="border-y border-line text-left text-ink-muted">
-                  <th scope="col" className="px-3 py-2 font-medium sm:px-4">Town</th>
-                  <th scope="col" className="px-3 py-2 font-medium sm:px-4">Delivery days</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[...mapTowns]
-                  .map((t) => ({ name: t.name, days: deliveryDaysFor(t) }))
-                  .sort((a, b) => a.name.localeCompare(b.name))
-                  .map((t) => (
-                    <tr key={t.name} className="border-b border-line last:border-0">
-                      <th scope="row" className="px-3 py-2 text-left font-medium break-words sm:px-4">{t.name.replace('~', '~\u200b')}</th>
-                      <td className="px-3 py-2 sm:px-4">
-                        {t.days.length ? t.days.map((d) => deliveryRounds.find((r) => r.weekday === d)!.day.slice(0, 3)).join(', ') : 'Collect only'}
-                      </td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </details>
-        </div>
-      </div>
+      </RoundsPage>
     </Container>
   );
 }

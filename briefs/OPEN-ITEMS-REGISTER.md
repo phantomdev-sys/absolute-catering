@@ -66,6 +66,7 @@ Last updated: 2026-11-06 · Open: 34 · Blocked: 3
 | 76 | Areas dropped from delivery by the rounds (3 Dec): Derry~Londonderry, Limavady, Dungiven, Claudy, Feeny, Belleek, Armagh. Ciaran to be told (update note) | Alex | 2026-12-03 | Waiting | Click & collect only there |
 | 77 | Heading font: Alex finds Barlow Condensed too serious. Four options on the design canvas (Alfa Slab One recommended, Lilita One, Bricolage Grotesque, Bowlby One); waiting on his pick | Alex | 2026-12-03 | Waiting | Body text stays Barlow |
 | 78 | Homepage carousel, Absolute Range grid and new delivery map built on branch `preview/homepage-rounds` for a Vercel preview; merge to main once Alex approves | Alex | 2026-12-03 | Waiting | |
+| 79 | Delivery map redesigned 7 Dec (day colours, town stops, Find your town table) on `preview/homepage-rounds`; also fixed: the old shading crossed the border into Donegal. Merge once Alex approves the preview | Alex | 2026-12-07 | Waiting | |
 
 ## Resolved
 
