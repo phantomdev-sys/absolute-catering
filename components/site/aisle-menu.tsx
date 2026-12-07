@@ -17,7 +17,7 @@ export function AisleMenu({ items }: { items: Item[] }) {
   return (
     <details key={pathname} className="group lg:hidden">
       <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 font-semibold [&::-webkit-details-marker]:hidden">
-        <LayoutGrid aria-hidden="true" className="size-4 text-accent" />
+        <LayoutGrid aria-hidden="true" className="size-4 text-link" />
         Shop by aisle
         <ChevronDown aria-hidden="true" className="ml-auto size-5 transition-transform group-open:rotate-180" />
       </summary>

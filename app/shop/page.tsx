@@ -34,7 +34,7 @@ export default async function ShopPage() {
                 .filter((s) => (counts[`${a.slug}/${s.slug}`] ?? 0) > 0)
                 .map((s) => (
                   <li key={s.slug}>
-                    <Link href={`/shop/${a.slug}/${s.slug}`} className="inline-flex min-h-8 items-center text-accent hover:underline">
+                    <Link href={`/shop/${a.slug}/${s.slug}`} className="inline-flex min-h-8 items-center text-link hover:underline">
                       {s.name}
                     </Link>
                   </li>

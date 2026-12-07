@@ -80,7 +80,7 @@ export function BasketView({
             </li>
           ))}
         </ul>
-        <button type="button" onClick={clear} className="mt-4 min-h-11 text-sm font-semibold text-accent underline underline-offset-4">
+        <button type="button" onClick={clear} className="mt-4 min-h-11 text-sm font-semibold text-link underline underline-offset-4">
           Empty basket
         </button>
       </section>

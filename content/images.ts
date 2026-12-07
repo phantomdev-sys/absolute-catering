@@ -27,3 +27,28 @@ export const ownBrandBanner: Banner = {
   width: 1600,
   height: 1068,
 };
+
+/**
+ * Homepage "Shop by aisle" tiles (7 Dec 2026, Alex: aisles on images).
+ * The shop's own photos where we have them (chilled counter, freezer aisle,
+ * household aisle), the licensed Christmas photo for Seasonal, and for the
+ * aisles without a store photo a row of three of the shop's own pack photos
+ * from that aisle, until proper photos are chosen (register #80).
+ */
+export type AisleTile = { photo: Banner } | { packs: string[] };
+export const aisleTiles: Record<string, AisleTile> = {
+  fresh: { photo: { src: '/images/store/chilled-counter.webp', alt: 'Cooked meats and kebabs in the chilled counter at the store', width: 1060, height: 1074 } },
+  frozen: { photo: { src: '/images/store/freezer-aisle.webp', alt: 'The freezer aisle at the store', width: 1044, height: 766 } },
+  household: { photo: { src: '/images/store/household-aisle.webp', alt: 'The household aisle at the store', width: 900, height: 1200 } },
+  seasonal: {
+    photo: {
+      src: '/images/stock/hero-christmas-table.webp',
+      alt: 'A Christmas dinner table with a roast turkey',
+      width: 2000,
+      height: 1568,
+    },
+  },
+  'gluten-free': { packs: ['gluten-free-stone-baked-pizza-base-12in', 'gluten-free-fish-fingers-10', 'gluten-free-pork-sausages-8'] },
+  'food-cupboard': { packs: ['kennys-garlic-mayo-1l', 'blenders-korean-bbq-sauce', 'country-range-one-cup-tea-bags-1100'] },
+  drinks: { packs: ['monster-energy-original-12', 'lucozade-energy-original-cans-24', 'rockwell-sparkling-water-24'] },
+};

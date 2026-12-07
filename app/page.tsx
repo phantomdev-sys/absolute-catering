@@ -1,6 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Gift, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Gift, MapPin, Phone, ShoppingBasket, Truck, type LucideIcon } from 'lucide-react';
+
+// "How ordering works": one icon per step (7 Dec 2026, Alex).
+const HOW_ICONS: LucideIcon[] = [MapPin, ShoppingBasket, Truck];
 import { site } from '@/content/site';
 import { home } from '@/content/home';
 import { heroImage } from '@/content/images';
@@ -14,6 +17,7 @@ import { PostcodeForm } from '@/components/delivery/postcode-form';
 import { ProductGrid } from '@/components/shop/product-grid';
 import { ProductCard } from '@/components/shop/product-card';
 import { ProductCarousel } from '@/components/shop/product-carousel';
+import { AisleTiles } from '@/components/shop/aisle-tiles';
 
 // The hero changes by season (content/seasonal-heroes.ts), so re-render hourly.
 export const revalidate = 3600;
@@ -121,7 +125,7 @@ export default async function HomePage() {
                   {shelf.heading}
                 </Heading>
               </div>
-              <Link href={shelf.link.href} className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent hover:underline">
+              <Link href={shelf.link.href} className="inline-flex min-h-11 items-center gap-1 font-semibold text-link hover:underline">
                 {shelf.link.label} <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
             </div>
@@ -143,48 +147,21 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* Aisle index — a ruled list, not a wall of identical cards. */}
+      {/* Aisles as photo tiles (7 Dec 2026, Alex). */}
       <section aria-labelledby="aisles-heading" className="py-section">
         <Container width="wide">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <Heading level={2} size="lg" id="aisles-heading">
               {home.aisles.heading}
             </Heading>
-            <Link href="/shop" className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent hover:underline">
+            <Link href="/shop" className="inline-flex min-h-11 items-center gap-1 font-semibold text-link hover:underline">
               {home.aisles.link} <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
 
-          <ul className="mt-8 grid border-t-2 border-ink md:grid-cols-2 md:gap-x-12">
-            {aisles.map((a) => (
-              <li key={a.slug} className="border-b border-line py-5">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-display text-2xl font-semibold">
-                    <Link href={`/shop/${a.slug}`} className="hover:underline hover:underline-offset-4">
-                      {a.name}
-                    </Link>
-                  </h3>
-                  <span className="shrink-0 text-sm tabular-nums text-ink-muted">
-                    {counts[a.slug]} {counts[a.slug] === 1 ? 'product' : 'products'}
-                  </span>
-                </div>
-                <p className="mt-1 text-ink-muted">{a.blurb}</p>
-                {a.shelves.length > 0 && (
-                  <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
-                    {a.shelves
-                      .filter((s) => (counts[`${a.slug}/${s.slug}`] ?? 0) > 0)
-                      .map((s) => (
-                        <li key={s.slug}>
-                          <Link href={`/shop/${a.slug}/${s.slug}`} className="inline-flex min-h-8 items-center text-accent hover:underline">
-                            {s.name}
-                          </Link>
-                        </li>
-                      ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ul>
+          <div className="mt-8">
+            <AisleTiles aisles={aisles} counts={counts} />
+          </div>
         </Container>
       </section>
 
@@ -199,7 +176,7 @@ export default async function HomePage() {
               </Heading>
               <p className="mt-3 text-ink-muted">{home.ownBrand.body}</p>
             </div>
-            <Link href="/absolute-range" className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent hover:underline">
+            <Link href="/absolute-range" className="inline-flex min-h-11 items-center gap-1 font-semibold text-link hover:underline">
               {home.ownBrand.link(ownBrand.length)} <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
@@ -219,17 +196,25 @@ export default async function HomePage() {
           <ol className="mt-8 grid gap-px border border-line bg-line md:grid-cols-3">
             {home.how.steps.map((step, i) => (
               <li key={step.title} className="bg-ground p-6">
-                <span className="font-display text-4xl font-semibold text-brand tabular-nums" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
+                <span className="flex items-center gap-3" aria-hidden="true">
+                  {(() => {
+                    const Icon = HOW_ICONS[i] ?? ShoppingBasket;
+                    return (
+                      <span className="grid size-12 place-items-center rounded-full bg-teal-soft text-link">
+                        <Icon className="size-6" strokeWidth={1.75} />
+                      </span>
+                    );
+                  })()}
+                  <span className="font-display text-2xl text-brand tabular-nums">{i + 1}</span>
                 </span>
-                <h3 className="mt-3 text-lg font-semibold">{step.title}</h3>
+                <h3 className="mt-4 text-lg font-semibold">{step.title}</h3>
                 <p className="mt-1 text-ink-muted">{step.body}</p>
               </li>
             ))}
           </ol>
           <p className="mt-4 text-sm text-ink-muted">
             {home.how.paymentNote}{' '}
-            <Link href="/payments" className="font-semibold text-accent underline underline-offset-4">
+            <Link href="/payments" className="font-semibold text-link underline underline-offset-4">
               How payment works
             </Link>
           </p>
@@ -259,14 +244,14 @@ export default async function HomePage() {
               </p>
               <p className="flex items-center gap-2">
                 <Phone aria-hidden="true" className="size-5 shrink-0 text-brand" />
-                <a href={`tel:${site.contact.phone.replace(/\s/g, '')}`} className="font-semibold text-accent hover:underline">
+                <a href={`tel:${site.contact.phone.replace(/\s/g, '')}`} className="font-semibold text-link hover:underline">
                   {site.contact.phone}
                 </a>
               </p>
             </address>
             <Link
               href={home.visit.mapsUrl}
-              className="mt-6 inline-flex min-h-11 items-center gap-1 font-semibold text-accent hover:underline"
+              className="mt-6 inline-flex min-h-11 items-center gap-1 font-semibold text-link hover:underline"
             >
               {home.visit.mapsLabel} <ArrowRight aria-hidden="true" className="size-4" />
             </Link>

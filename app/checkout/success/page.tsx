@@ -38,7 +38,7 @@ export default async function SuccessPage({ searchParams }: Props) {
   return (
     <Container width="narrow" className="py-section">
       <ClearBasket />
-      <CircleCheck aria-hidden="true" className="size-12 text-accent" />
+      <CircleCheck aria-hidden="true" className="size-12 text-link" />
       <Heading level={1} size="lg" className="mt-4">Thank you. Order {result.number} is in.</Heading>
       <p className="mt-4 text-lg">
         We’ve held {gbp(result.total)} on your card. We’ll pick your order by hand and charge only for what we can

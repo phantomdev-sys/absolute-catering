@@ -62,7 +62,7 @@ export function ContactForm() {
       <p
         role="status"
         aria-live="polite"
-        className={state.status === 'error' ? 'text-sm text-ink' : 'text-sm text-accent'}
+        className={state.status === 'error' ? 'text-sm text-ink' : 'text-sm text-link'}
       >
         {state.message}
       </p>

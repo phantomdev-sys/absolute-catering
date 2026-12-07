@@ -133,7 +133,7 @@ export default async function ProductPage({ params }: Params) {
                 <Truck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-brand" />
                 <span>
                   Delivered in our refrigerated van on our rounds around Omagh, or click &amp; collect.{' '}
-                  <Link href="/delivery" className="font-semibold text-accent underline underline-offset-4">
+                  <Link href="/delivery" className="font-semibold text-link underline underline-offset-4">
                     Check your postcode
                   </Link>
                 </span>

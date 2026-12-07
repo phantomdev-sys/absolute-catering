@@ -50,7 +50,7 @@ export function PickForm({
       {(state.error || state.notice) && (
         <p
           role={state.error ? 'alert' : 'status'}
-          className={`mb-4 rounded-md border-l-4 p-3 ${state.error ? 'border-notice-line bg-notice' : 'border-accent bg-teal-soft'}`}
+          className={`mb-4 rounded-md border-l-4 p-3 ${state.error ? 'border-notice-line bg-notice' : 'border-link bg-teal-soft'}`}
         >
           {state.error ?? state.notice}
         </p>

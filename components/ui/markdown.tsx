@@ -65,7 +65,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
         <Link
           key={key}
           href={href}
-          className="text-accent underline underline-offset-2 hover:text-accent-hover"
+          className="text-link underline underline-offset-2 hover:text-link-hover"
           {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         >
           {label}
@@ -154,7 +154,7 @@ export function Markdown({ children, className }: MarkdownProps) {
       flushAll();
       const key = `q-${blocks.length}`;
       blocks.push(
-        <blockquote key={key} className="mb-4 border-l-2 border-accent pl-4 italic text-ink-muted">
+        <blockquote key={key} className="mb-4 border-l-2 border-link pl-4 italic text-ink-muted">
           {renderInline(quote[1] ?? '', key)}
         </blockquote>,
       );

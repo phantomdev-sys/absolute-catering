@@ -87,9 +87,9 @@ function TownsDisclosure({ note, children }: { note: string; children: ReactNode
             All {count} towns and villages on our rounds, with the days the van comes. {note}
           </span>
         </span>
-        <span className="shrink-0 text-sm font-semibold text-accent group-open:hidden">Show all towns</span>
-        <span className="hidden shrink-0 text-sm font-semibold text-accent group-open:inline">Hide</span>
-        <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-accent transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+        <span className="shrink-0 text-sm font-semibold text-link group-open:hidden">Show all towns</span>
+        <span className="hidden shrink-0 text-sm font-semibold text-link group-open:inline">Hide</span>
+        <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-link transition-transform group-open:rotate-180 motion-reduce:transition-none" />
       </summary>
       <div className="border-t border-line px-5 pt-2 pb-5">{children}</div>
     </details>

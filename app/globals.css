@@ -39,10 +39,16 @@
   --color-teal: #60c4ca;
   --color-teal-soft: #e3f4f5;
 
-  /* Interactive — the only colour that means "you can press this" */
-  --color-accent: #00747c;
-  --color-accent-hover: #005c63;
-  --color-accent-ink: #ffffff;
+  /* Interactive — the only colour that means "you can press this".
+     7 Dec 2026 (Alex): the logo's light blue-teal (#60c4ca) replaces the
+     darker green-teal throughout. Buttons are logo teal with ink text; on
+     light grounds, links and outlines use a deeper shade of the same blue-teal
+     (link) so they stay readable (4.5:1). */
+  --color-accent: #60c4ca;
+  --color-accent-hover: #4db3ba;
+  --color-accent-ink: #1e1622;
+  --color-link: #1a6f86;
+  --color-link-hover: #12576a;
 
   /* Seasonal: Christmas-red hero panel, and the shop's own price-sticker
      colours (red edge, yellow face), as on the stickers in their photos. */
@@ -74,12 +80,13 @@
   /* Structure: a decorative hairline and a stronger control boundary. */
   --color-line: #e6e1e8;
   --color-line-strong: #857d8a;
-  --color-focus: #00747c;
+  --color-focus: #1a6f86;
   --color-focus-inverse: #60c4ca;
 
-  /* Type (23 Nov 2026, direction C · Cash & carry): Barlow Condensed ExtraBold
-     in capitals for display, like warehouse signage; Barlow for text and UI.
-     Open Font Licence, self-hosted from @fontsource (licence in docs/fonts/). */
+  /* Type (7 Dec 2026, Alex): Young Serif for display (headings, prices,
+     hero), a warm, friendly serif like a grocer's sign; replaced Barlow
+     Condensed capitals as too serious. Barlow for text and UI. Open Font
+     Licence, self-hosted from @fontsource (licences in docs/fonts/). */
   --font-display: var(--font-stack-display);
   --font-body: var(--font-stack-body);
 
@@ -99,8 +106,9 @@
    ink-muted on teal-soft : 4.5
    ink on teal : 4.5
    ink on notice : 4.5
-   accent on ground : 4.5
-   accent on ground-subtle : 4.5
+   link on ground : 4.5
+   link on ground-subtle : 4.5
+   link on teal-soft : 4.5
    accent-ink on accent : 4.5
    accent-ink on accent-hover : 4.5
    brand on ground : 4.5
@@ -129,19 +137,29 @@
 
 :root {
   /* Fallback stacks: what a visitor sees while the fonts load. */
-  --font-stack-display: 'Barlow Condensed', 'Arial Narrow', ui-sans-serif, system-ui, sans-serif;
+  --font-stack-display: 'Young Serif', Georgia, 'Times New Roman', serif;
   --font-stack-body: 'Barlow', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   color-scheme: light;
 }
 
-/* Barlow and Barlow Condensed (OFL), self-hosted static weights. */
+/* Young Serif and Barlow (OFL), self-hosted static weights. Young Serif
+   has one weight; Latin Extended loads only for characters that need it. */
 @font-face {
-  font-family: 'Barlow Condensed';
-  src: url('/fonts/BarlowCondensed-ExtraBold.woff2') format('woff2');
-  font-weight: 800;
+  font-family: 'Young Serif';
+  src: url('/fonts/YoungSerif-Regular.woff2') format('woff2');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Young Serif';
+  src: url('/fonts/YoungSerif-Regular-ext.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
@@ -205,14 +223,13 @@
     text-wrap: balance;
   }
 
-  /* Display type is signage: heavy condensed capitals, set tight. Only on
-     .font-display (the Heading component and named display text), so product
-     names and small UI headings stay in readable mixed case. */
+  /* Display type: Young Serif in sentence case, set a little tight. One
+     weight only, so no faux bold even where a heading also says font-semibold. */
   .font-display {
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.005em;
-    line-height: 0.95;
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: -0.005em;
+    line-height: 1.08;
   }
 
   /* A visible, high-contrast focus ring everywhere. Removing focus styles is

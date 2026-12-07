@@ -54,12 +54,12 @@ export default async function DeliveryPage({ searchParams }: Props) {
               <div
                 className={
                   result.delivers
-                    ? 'flex gap-3 rounded-md border-2 border-accent bg-teal-soft p-5'
+                    ? 'flex gap-3 rounded-md border-2 border-link bg-teal-soft p-5'
                     : 'flex gap-3 rounded-md border-2 border-ink bg-ground p-5'
                 }
               >
                 {result.delivers ? (
-                  <CircleCheck aria-hidden="true" className="size-6 shrink-0 text-accent" />
+                  <CircleCheck aria-hidden="true" className="size-6 shrink-0 text-link" />
                 ) : (
                   <Store aria-hidden="true" className="size-6 shrink-0 text-brand" />
                 )}
@@ -82,7 +82,7 @@ export default async function DeliveryPage({ searchParams }: Props) {
                     : result.kind === 'not-found'
                       ? copy.results.notFound(result.postcode)
                       : copy.results.unavailable}{' '}
-                  <a href={`tel:${tel}`} className="font-semibold text-accent underline underline-offset-4">
+                  <a href={`tel:${tel}`} className="font-semibold text-link underline underline-offset-4">
                     {site.contact.phone}
                   </a>
                 </p>

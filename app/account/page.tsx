@@ -74,7 +74,7 @@ export default async function AccountPage() {
             {orders.map((o) => (
               <li key={o.id} className="flex flex-wrap items-center justify-between gap-4 py-4">
                 <div>
-                  <Link href={`/account/orders/${o.number}`} className="font-semibold text-accent underline underline-offset-4">Order {o.number}</Link>
+                  <Link href={`/account/orders/${o.number}`} className="font-semibold text-link underline underline-offset-4">Order {o.number}</Link>
                   <p className="text-sm text-ink-muted">
                     {date(o.createdAt)} · {o.fulfilment === 'delivery' ? 'Delivery' : 'Click & collect'} · {o.items.reduce((n, i) => n + i.qty, 0)} items · {gbp(o.totalPence)}
                   </p>
@@ -87,7 +87,7 @@ export default async function AccountPage() {
             ))}
           </ul>
         ) : (
-          <p className="mt-3 text-ink-muted">No orders yet. <Link href="/shop" className="font-semibold text-accent underline">Start shopping</Link></p>
+          <p className="mt-3 text-ink-muted">No orders yet. <Link href="/shop" className="font-semibold text-link underline">Start shopping</Link></p>
         )}
       </section>
 
@@ -131,7 +131,7 @@ export default async function AccountPage() {
                       {!a.isDefault && (
                         <form action={makeDefaultAddress}>
                           <input type="hidden" name="id" value={a.id} />
-                          <button type="submit" className="min-h-11 px-2 text-sm font-semibold text-accent underline underline-offset-4">Make default</button>
+                          <button type="submit" className="min-h-11 px-2 text-sm font-semibold text-link underline underline-offset-4">Make default</button>
                         </form>
                       )}
                       <form action={deleteAddress}>
@@ -149,7 +149,7 @@ export default async function AccountPage() {
             <p className="mt-3 text-ink-muted">Save an address and checkout fills it in for you.</p>
           )}
           <details className="mt-5" open={addresses.length === 0}>
-            <summary className="min-h-11 cursor-pointer font-semibold text-accent">Add an address</summary>
+            <summary className="min-h-11 cursor-pointer font-semibold text-link">Add an address</summary>
             <AddAddressForm />
           </details>
         </section>

@@ -16,7 +16,7 @@ function Message({ state }: { state: FormState }) {
     );
   if (state.notice)
     return (
-      <p role="status" className="rounded-md border-l-4 border-accent bg-teal-soft p-3 text-sm">
+      <p role="status" className="rounded-md border-l-4 border-link bg-teal-soft p-3 text-sm">
         {state.notice}
       </p>
     );
@@ -52,7 +52,7 @@ export function SignInForm({ next }: { next: string }) {
       <Submit pending={pending}>Sign in</Submit>
       <p className="text-sm text-ink-muted">
         New here?{' '}
-        <Link href={`/account/sign-up?next=${encodeURIComponent(next)}`} className="font-semibold text-accent underline">
+        <Link href={`/account/sign-up?next=${encodeURIComponent(next)}`} className="font-semibold text-link underline">
           Create an account
         </Link>
       </p>
@@ -97,7 +97,7 @@ export function SignUpForm({ next }: { next: string }) {
       <Submit pending={pending}>Create account</Submit>
       <p className="text-sm text-ink-muted">
         Already have an account?{' '}
-        <Link href={`/account/sign-in?next=${encodeURIComponent(next)}`} className="font-semibold text-accent underline">
+        <Link href={`/account/sign-in?next=${encodeURIComponent(next)}`} className="font-semibold text-link underline">
           Sign in
         </Link>
       </p>

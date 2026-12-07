@@ -21,14 +21,14 @@ export default function ContactPage() {
       <div className="mt-6 space-y-1 text-lg text-ink-muted">
         {site.contact.email && (
           <p>
-            <a href={`mailto:${site.contact.email}`} className="text-accent underline underline-offset-4">
+            <a href={`mailto:${site.contact.email}`} className="text-link underline underline-offset-4">
               {site.contact.email}
             </a>
           </p>
         )}
         {site.contact.phone && (
           <p>
-            <a href={`tel:${site.contact.phone.replace(/\s/g, '')}`} className="text-accent underline underline-offset-4">
+            <a href={`tel:${site.contact.phone.replace(/\s/g, '')}`} className="text-link underline underline-offset-4">
               {site.contact.phone}
             </a>
           </p>

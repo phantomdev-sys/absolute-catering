@@ -9,8 +9,8 @@ import { RoundsDrawn } from './rounds-drawn';
 import { dayColour, dayInk, dayName, dayPie, dayShort, drawnPoint, labelLeft, referenceTowns, resolve, roundShapes, shortList, townDays, weekdays } from './rounds-style';
 
 /**
- * The delivery rounds on a real map (MapLibre + OpenFreeMap's light
- * "positron" style), 7 Dec 2026 design (Alex, canvas "new direction"):
+ * The delivery rounds on a real map (MapLibre + OpenFreeMap's coloured
+ * "liberty" style), 7 Dec 2026 design (Alex, canvas "new direction"):
  *
  * - the delivery area hatched inside a dashed edge, Northern Ireland only;
  *   the Republic greyed out ("no delivery");
@@ -33,7 +33,8 @@ type Geo = {
   roi: GeoJSON.Feature;
 };
 
-const STYLE = 'https://tiles.openfreemap.org/styles/positron';
+// 7 Dec 2026 (Alex): a coloured map (fields, woods, water, roads), not the grey one.
+const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 const EMPTY: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
 
 /** Is [lng, lat] inside a (multi)polygon? Ray casting, holes respected. */

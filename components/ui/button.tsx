@@ -14,7 +14,7 @@ const variants: Record<Variant, string> = {
   // line-strong, not line: this border is the only thing that makes the
   // control perceivable, so it falls under the non-text contrast rule.
   secondary: 'border border-line-strong bg-ground-raised text-ink hover:border-ink',
-  ghost: 'text-accent underline underline-offset-4 hover:text-accent-hover',
+  ghost: 'text-link underline underline-offset-4 hover:text-link-hover',
 };
 
 const sizes: Record<Size, string> = {

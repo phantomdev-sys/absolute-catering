@@ -15,7 +15,7 @@ function Message({ state }: { state: FormState }) {
     );
   if (state.notice)
     return (
-      <p role="status" className="rounded-md border-l-4 border-accent bg-teal-soft p-3 text-sm">
+      <p role="status" className="rounded-md border-l-4 border-link bg-teal-soft p-3 text-sm">
         {state.notice}
       </p>
     );

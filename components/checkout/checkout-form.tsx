@@ -100,7 +100,7 @@ export function CheckoutForm({
   if (priced.length === 0) {
     return (
       <p className="mt-8 text-lg">
-        Your basket is empty. <Link href="/shop" className="font-semibold text-accent underline">Browse the aisles</Link>
+        Your basket is empty. <Link href="/shop" className="font-semibold text-link underline">Browse the aisles</Link>
       </p>
     );
   }
@@ -142,7 +142,7 @@ export function CheckoutForm({
   }
 
   const choice = (on: boolean) =>
-    cn('flex flex-1 cursor-pointer items-start gap-3 rounded-md border-2 p-4', on ? 'border-accent bg-teal-soft' : 'border-line-strong');
+    cn('flex flex-1 cursor-pointer items-start gap-3 rounded-md border-2 p-4', on ? 'border-link bg-teal-soft' : 'border-line-strong');
 
   return (
     <form action={onSubmit} className="mt-8 grid items-start gap-10 lg:grid-cols-[1fr_22rem]">
@@ -212,7 +212,7 @@ export function CheckoutForm({
                       const on = chosen === s.id;
                       return (
                         <li key={s.id}>
-                          <label className={cn('flex min-h-11 items-center justify-between gap-2 rounded-md border px-3', full ? 'cursor-not-allowed border-line text-ink-muted' : 'cursor-pointer', on ? 'border-2 border-accent bg-teal-soft' : !full && 'border-line-strong hover:border-ink')}>
+                          <label className={cn('flex min-h-11 items-center justify-between gap-2 rounded-md border px-3', full ? 'cursor-not-allowed border-line text-ink-muted' : 'cursor-pointer', on ? 'border-2 border-link bg-teal-soft' : !full && 'border-line-strong hover:border-ink')}>
                             <span className="flex items-center gap-2">
                               <input type="radio" name="slot" value={s.id} disabled={full} checked={on} onChange={() => setSlotId(s.id)} className="size-4 accent-accent" />
                               <span className="font-medium tabular-nums">{time(s.startsAt)}–{time(s.endsAt)}</span>
