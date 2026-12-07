@@ -1,4 +1,4 @@
-> **Update 7 Dec 2026 (Alex):** second design pass. Display font is now **Young Serif** (sentence case), replacing Barlow Condensed capitals as too serious. The accent is the logo's light blue-teal **#60c4ca** (buttons with ink text; links in #1a6f86), replacing the green-teal #00747c. Homepage aisles became photo tiles; "How ordering works" got icons; the delivery map sits on a coloured base map.
+> **Update 7 Dec 2026 (Alex):** second design pass. Display font is now **Young Serif** (sentence case), replacing Barlow Condensed capitals as too serious. The accent is the logo's light blue-teal **#66c1cc** (buttons with ink text; links in #1a6f86), replacing the green-teal #00747c. Homepage aisles became photo tiles; "How ordering works" got icons; the delivery map sits on a coloured base map.
 >
 # Design directions
 
@@ -11,7 +11,7 @@
 | Token | Hex | On white | Use |
 |---|---|---|---|
 | Plum (logo) | #612F6D | 10.2:1 | Brand voice: headings, header/footer bands, own-brand |
-| Teal (logo) | #60C4CA | **2.1:1, fails** | Fills and accents only, always with dark ink on it (8.3:1) or on plum (4.86:1). Never text on white |
+| Teal (logo) | #66C1CC | **2.1:1, fails** | Fills and accents only, always with dark ink on it (8.4:1) or on plum (4.86:1). Never text on white |
 | Deep teal (derived) | #00747C | 5.5:1 | Interactive: buttons, links, add-to-basket |
 | Paper | #F6F3EE | — | Warm ground; plum 9.2:1, deep teal 5.0:1 on it |
 

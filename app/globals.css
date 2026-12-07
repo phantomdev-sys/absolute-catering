@@ -16,7 +16,7 @@
 
 @theme {
   /* Absolute Catering Supplies — measured from the live logo, 20 Oct 2026.
-     The logo teal (#60c4ca) is only 2.1:1 on white, so it never carries text
+     The logo teal (#66c1cc) is only 2.1:1 on white, so it never carries text
      on a light ground: it is a fill (with ink on it) or an accent on plum.
      Interactive colour is a deeper teal derived from it. See
      docs/DESIGN-DIRECTIONS.md for the reasoning. */
@@ -36,16 +36,16 @@
   /* Brand */
   --color-brand: #612f6d;
   --color-brand-ink: #ffffff;
-  --color-teal: #60c4ca;
+  --color-teal: #66c1cc;
   --color-teal-soft: #e3f4f5;
 
   /* Interactive — the only colour that means "you can press this".
-     7 Dec 2026 (Alex): the logo's light blue-teal (#60c4ca) replaces the
+     7 Dec 2026 (Alex): the logo's light blue-teal (#66c1cc) replaces the
      darker green-teal throughout. Buttons are logo teal with ink text; on
      light grounds, links and outlines use a deeper shade of the same blue-teal
      (link) so they stay readable (4.5:1). */
-  --color-accent: #60c4ca;
-  --color-accent-hover: #4db3ba;
+  --color-accent: #66c1cc;
+  --color-accent-hover: #4bb6c3;
   --color-accent-ink: #1e1622;
   --color-link: #1a6f86;
   --color-link-hover: #12576a;
@@ -81,7 +81,7 @@
   --color-line: #e6e1e8;
   --color-line-strong: #857d8a;
   --color-focus: #1a6f86;
-  --color-focus-inverse: #60c4ca;
+  --color-focus-inverse: #66c1cc;
 
   /* Type (7 Dec 2026, Alex): Young Serif for display (headings, prices,
      hero), a warm, friendly serif like a grocer's sign; replaced Barlow
