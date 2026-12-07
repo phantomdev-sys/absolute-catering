@@ -165,13 +165,13 @@ export function RoundsMap({
           const layers = map.getStyle().layers ?? [];
           // Our own town labels replace the base map's smaller places.
           for (const l of layers) {
-            if (l.type === 'symbol' && /place|label/.test(l.id) && !/city|country|state|capital|continent/.test(l.id)) map.setLayoutProperty(l.id, 'visibility', 'none');
+            if (l.type === 'symbol' && /place|label/.test(l.id) && !/country|continent/.test(l.id)) map.setLayoutProperty(l.id, 'visibility', 'none');
           }
           const firstLabel = layers.find((l) => l.type === 'symbol')?.id;
           map.addImage('rounds-hatch', hatchImage(INK), { pixelRatio: 1 });
 
           map.addSource('roi', { type: 'geojson', data: geo.roi });
-          map.addLayer({ id: 'roi', type: 'fill', source: 'roi', paint: { 'fill-color': resolve('var(--color-map-outside)'), 'fill-opacity': 0.7 } }, firstLabel);
+          map.addLayer({ id: 'roi', type: 'fill', source: 'roi', paint: { 'fill-color': resolve('var(--color-map-outside)'), 'fill-opacity': 0.95 } }, firstLabel);
           map.addSource('area', { type: 'geojson', data: geo.outline });
           map.addLayer({ id: 'area-hatch', type: 'fill', source: 'area', paint: { 'fill-pattern': 'rounds-hatch' } }, firstLabel);
           map.addSource('day', { type: 'geojson', data: EMPTY });
@@ -317,6 +317,7 @@ export function RoundsMap({
             // overwrite). No role="img": the canvas is focusable (register #70).
             <div inert={!ready} className={ready ? 'relative aspect-[720/560] w-full' : 'pointer-events-none absolute inset-0 opacity-0'}>
               <div ref={box} className="size-full" />
+              <span className="pointer-events-none absolute bottom-3 left-3 rounded-xs bg-ground/80 px-1.5 py-0.5 text-xs italic text-ink-muted">Republic of Ireland · no delivery</span>
             </div>
           )}
           {tip && (
