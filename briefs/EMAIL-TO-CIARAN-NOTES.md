@@ -1,5 +1,18 @@
 # Notes for the next email to Ciaran (and Noel)
 
+## Update note, 15 Dec 2026: his 11 Dec photos (not sent yet)
+
+- **All 100 photos are sorted and on the site.** 42 new products from his sheet (Coke, Diet Coke, Coke Zero, Fanta, Sprite, Fruit Shoot, Vitazade, Jaffa Gold Splash, Lucozade Sport and Zero, Boost, Kenny's and Blenders sauces, Mae Ploy 730ml, Crunch n Seal Original, Blenders Beef Bouillon, Scott's Steak and Smokey Bacon, Nicky toilet tissue), at his prices. Photos also added to Apollo noodles, Diggers wings, Coosters shredded chicken, eggs (15 and 30), blue roll and smoothie straws.
+- **Energy drinks:** the Boost and Lucozade Zero cases come under energy drinks, so customers tick "I confirm I am 16 or over" at checkout.
+- **Scott's Steak:** we now have two. The gluten-free steak stays at £1.89, and the standard steak (contains wheat) is listed separately at £1.89.
+- **Sprite cans:** his sheet said "sprite cans"; the case in the photo is Sprite Zero, so that's how it's listed. Tell us if you also sell regular Sprite.
+
+## Ask him for (15 Dec)
+1. **Prices** for four things photographed in the shop (they're hidden until priced): turkey roasting trays, Majestic 22" foil platters, Caterpack sandwich bags (500), paper doyleys.
+2. **Photos still to come:** Splash purple drink, Lucozade Zero Sugar cans (the cans photographed were Lucozade Original), still water bottles, Mixers tomato ketchup 1kg, Scott's original catering pack 250g.
+3. **Blenders Chipotle Mayonnaise:** only the back of the bottle came through. A front photo and it goes live.
+4. **Foil trays:** one photo shows a stack of foil trays, but we can't tell which product they are. Name, size and price, if they should go on.
+
 ## Update note, 3 Dec 2026: delivery rounds (not sent yet)
 
 - **Delivery now follows your van rounds.** Customers enter their postcode and only see the days the van comes to them, 10am to 4pm:

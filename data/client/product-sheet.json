@@ -893,7 +893,7 @@
     },
     "coca-cola-zero-bottles-24": {
       "price_pence": 2220,
-      "pack_size": "24 pack"
+      "pack_size": "24 x 500ml"
     },
     "diet-coke-bottles-24": {
       "price_pence": 2220,
@@ -909,7 +909,7 @@
     },
     "fanta-lemon-bottles-24": {
       "price_pence": 2220,
-      "pack_size": "24 pack"
+      "pack_size": "24 x 500ml"
     },
     "lucozade-sport-raspberry-24": {
       "price_pence": 1799,
