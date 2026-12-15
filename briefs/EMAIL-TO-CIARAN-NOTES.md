@@ -6,6 +6,15 @@
 - **Energy drinks:** the Boost and Lucozade Zero cases come under energy drinks, so customers tick "I confirm I am 16 or over" at checkout.
 - **Scott's Steak:** we now have two. The gluten-free steak stays at £1.89, and the standard steak (contains wheat) is listed separately at £1.89.
 - **Sprite cans:** his sheet said "sprite cans"; the case in the photo is Sprite Zero, so that's how it's listed. Tell us if you also sell regular Sprite.
+- **Stripe activation isn't finished (for Noel).** Frame it as something we've just noticed while setting up the payment side: the business details are in, but the activation stops before Noel's part, so Stripe can't take live payments yet. Noel signs in with his own Stripe login (noel@absolutecateringsupplies.com, from the invite on 7 Dec) and finishes here: https://dashboard.stripe.com/acct_1USlCz8F7tDf13Q0/account/onboarding (or sign in at dashboard.stripe.com and click the purple "Verify your business" button). About 10 minutes:
+  1. Check the business details and click Continue.
+  2. Account representative: Noel's own details, title Partner.
+  3. Business owners: Noel and Barbara, 50% each. Business directors: list the two partners if asked.
+  4. Ownership check: choose "Electronic attestation" and sign.
+  5. Add the business bank account.
+  6. Statement descriptor ABSOLUTE CATERING, support email info@absolutecateringsupplies.com, phone 028 8224 8104.
+  7. Review and submit.
+  The link only works for Noel's login (Ciaran isn't on the Stripe account), so Ciaran's part is a nudge. Once it's submitted, we connect it to the website and it's ready for launch day. If anything asks for photo ID, Noel can do it on his phone; we never need to see bank details or ID.
 
 ## Ask him for (15 Dec)
 1. **Prices** for four things photographed in the shop (they're hidden until priced): turkey roasting trays, Majestic 22" foil platters, Caterpack sandwich bags (500), paper doyleys.
