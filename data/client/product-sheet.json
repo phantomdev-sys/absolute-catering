@@ -1,5 +1,5 @@
 {
-  "source": "Ciaran's product sheet 'Absolute Catering – Product information for the new website' (Google Sheets), fetched 3 Nov 2026; updated 6 Nov 2026 from Ciaran's email; updated from the product list sheet (edited by the shop 12 Nov 2026)",
+  "source": "Ciaran's product sheet 'Absolute Catering – Product information for the new website' (Google Sheets), fetched 3 Nov 2026; updated 6 Nov 2026 from Ciaran's email; updated from the product list sheet (edited by the shop 12 Nov 2026); drinks, sauces, crispy onions and toilet tissue added from Ciaran's 'still needing a photo or price' sheet (edited 11 Dec 2026), prices inc VAT",
   "rule": "Client-supplied price (inc VAT), VAT rate and pack size. A value in the database wins; these win over pack/sticker prices and the demo price. Blank cells are left out, never guessed.",
   "products": {
     "75-meter-aluminium-foil": {
@@ -858,6 +858,182 @@
       "price_pence": 175,
       "vat_rate": "zero",
       "pack_size": "1 pack"
+    },
+    "fruit-shoot-orange-24": {
+      "price_pence": 900,
+      "pack_size": "24 pack"
+    },
+    "fruit-shoot-blackcurrant-24": {
+      "price_pence": 900,
+      "pack_size": "24 pack"
+    },
+    "jaffa-gold-splash-orange-drink-27": {
+      "price_pence": 799,
+      "pack_size": "27 x 250ml"
+    },
+    "lucozade-energy-zero-sugar-bottles-24": {
+      "price_pence": 1597,
+      "pack_size": "24 x 380ml"
+    },
+    "boost-energy-zero-cans-24": {
+      "price_pence": 1439,
+      "pack_size": "24 x 250ml"
+    },
+    "boost-energy-original-cans-24": {
+      "price_pence": 1439,
+      "pack_size": "24 x 250ml"
+    },
+    "boost-energy-red-berry-cans-24": {
+      "price_pence": 1439,
+      "pack_size": "24 x 250ml"
+    },
+    "coca-cola-bottles-24": {
+      "price_pence": 2580,
+      "pack_size": "24 x 500ml"
+    },
+    "coca-cola-zero-bottles-24": {
+      "price_pence": 2220,
+      "pack_size": "24 pack"
+    },
+    "diet-coke-bottles-24": {
+      "price_pence": 2220,
+      "pack_size": "24 x 500ml"
+    },
+    "sprite-zero-bottles-24": {
+      "price_pence": 2220,
+      "pack_size": "24 x 500ml"
+    },
+    "fanta-orange-bottles-24": {
+      "price_pence": 2220,
+      "pack_size": "24 x 500ml"
+    },
+    "fanta-lemon-bottles-24": {
+      "price_pence": 2220,
+      "pack_size": "24 pack"
+    },
+    "lucozade-sport-raspberry-24": {
+      "price_pence": 1799,
+      "pack_size": "24 x 500ml"
+    },
+    "lucozade-sport-orange-24": {
+      "price_pence": 1799,
+      "pack_size": "24 x 500ml"
+    },
+    "vitazade-orangeade-12": {
+      "price_pence": 398,
+      "pack_size": "12 x 330ml"
+    },
+    "vitazade-pineapple-12": {
+      "price_pence": 398,
+      "pack_size": "12 x 330ml"
+    },
+    "vitazade-raspberry-12": {
+      "price_pence": 398,
+      "pack_size": "12 x 330ml"
+    },
+    "vitazade-bubblegum-12": {
+      "price_pence": 398,
+      "pack_size": "12 x 330ml"
+    },
+    "vitazade-cola-12": {
+      "price_pence": 398,
+      "pack_size": "12 x 330ml"
+    },
+    "fanta-orange-cans-24": {
+      "price_pence": 1439,
+      "pack_size": "24 x 330ml"
+    },
+    "fanta-lemon-cans-24": {
+      "price_pence": 1439,
+      "pack_size": "24 x 330ml"
+    },
+    "sprite-zero-cans-24": {
+      "price_pence": 1439,
+      "pack_size": "24 x 330ml"
+    },
+    "diet-coke-cans-24": {
+      "price_pence": 1439,
+      "pack_size": "24 x 330ml"
+    },
+    "coca-cola-cans-24": {
+      "price_pence": 1679,
+      "pack_size": "24 x 330ml"
+    },
+    "coca-cola-zero-cans-24": {
+      "price_pence": 1439,
+      "pack_size": "24 x 330ml"
+    },
+    "nicky-soft-touch-toilet-tissue-80": {
+      "price_pence": 2899,
+      "pack_size": "5 x 16 rolls"
+    },
+    "kennys-ranch-dressing-1l": {
+      "price_pence": 450,
+      "pack_size": "1 litre"
+    },
+    "kennys-vinaigrette-1l": {
+      "price_pence": 450,
+      "pack_size": "1 litre"
+    },
+    "kennys-barbecue-sauce-1l": {
+      "price_pence": 450,
+      "pack_size": "1 litre"
+    },
+    "kennys-plant-based-mayonnaise-1l": {
+      "price_pence": 450,
+      "pack_size": "1 litre"
+    },
+    "blenders-sweet-chilli-sauce": {
+      "price_pence": 599,
+      "pack_size": "920ml"
+    },
+    "blenders-tomato-ketchup": {
+      "price_pence": 599,
+      "pack_size": "920ml"
+    },
+    "blenders-barbecue-sauce": {
+      "price_pence": 599,
+      "pack_size": "920ml"
+    },
+    "blenders-sriracha-sauce": {
+      "price_pence": 599,
+      "pack_size": "920ml"
+    },
+    "blenders-dynamite-sauce": {
+      "price_pence": 599,
+      "pack_size": "920ml"
+    },
+    "blenders-green-goddess-dressing": {
+      "price_pence": 599,
+      "pack_size": "920ml"
+    },
+    "blenders-chipotle-mayonnaise": {
+      "price_pence": 599,
+      "pack_size": "920ml"
+    },
+    "mae-ploy-sweet-chilli-sauce-730ml": {
+      "price_pence": 299,
+      "pack_size": "730ml"
+    },
+    "original-crunch-n-seal-crispy-onions-1kg": {
+      "price_pence": 1499,
+      "pack_size": "1kg"
+    },
+    "blenders-beef-bouillon-paste-880g": {
+      "price_pence": 1899,
+      "pack_size": "880g"
+    },
+    "scotts-steak-crispy-onions-regular-75g": {
+      "price_pence": 189,
+      "pack_size": "75g"
+    },
+    "scotts-smokey-bacon-crispy-onions-75g": {
+      "price_pence": 189,
+      "pack_size": "75g"
+    },
+    "smoothie-straws": {
+      "price_pence": 499,
+      "pack_size": "200 straws"
     }
   }
 }

@@ -108,7 +108,7 @@ export const aisles: Aisle[] = [
     // Added 3 Nov 2026: energy drinks and water from the second photo batch.
     slug: 'drinks',
     name: 'Drinks',
-    blurb: 'Energy drinks and sparkling water, by the tray or case.',
+    blurb: 'Fizzy drinks, kids\' drinks, energy drinks and water, by the tray or case.',
     legacyTop: 'drinks',
     shelves: [
       { slug: 'energy-drinks', name: 'Energy drinks', legacy: ['energy-drinks'] },

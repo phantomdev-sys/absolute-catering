@@ -1333,5 +1333,449 @@
       "gluten-free-frozen"
     ],
     "source": "client-photos-2026-11-06"
+  },
+  {
+    "slug": "fruit-shoot-orange-24",
+    "name": "Fruit Shoot Orange (24 pack)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "fruit-shoot-blackcurrant-24",
+    "name": "Fruit Shoot Blackcurrant (24 pack)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "jaffa-gold-splash-orange-drink-27",
+    "name": "Jaffa Gold Splash Orange Drink (27 x 250ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "lucozade-energy-zero-sugar-bottles-24",
+    "name": "Lucozade Energy Zero Sugar Original Bottles (24 x 380ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "energy-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "boost-energy-zero-cans-24",
+    "name": "Boost Energy Zero Original Cans (24 x 250ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "energy-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "boost-energy-original-cans-24",
+    "name": "Boost Energy Original Cans (24 x 250ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "energy-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "boost-energy-red-berry-cans-24",
+    "name": "Boost Energy Red Berry Cans (24 x 250ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "energy-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "coca-cola-bottles-24",
+    "name": "Coca-Cola Original Bottles (24 x 500ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "coca-cola-zero-bottles-24",
+    "name": "Coca-Cola Zero Sugar Bottles (24 pack)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "diet-coke-bottles-24",
+    "name": "Diet Coke Bottles (24 x 500ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "sprite-zero-bottles-24",
+    "name": "Sprite Zero Sugar Bottles (24 x 500ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "fanta-orange-bottles-24",
+    "name": "Fanta Orange Bottles (24 x 500ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "fanta-lemon-bottles-24",
+    "name": "Fanta Lemon Bottles (24 pack)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "lucozade-sport-raspberry-24",
+    "name": "Lucozade Sport Raspberry (24 x 500ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "lucozade-sport-orange-24",
+    "name": "Lucozade Sport Orange (24 x 500ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "vitazade-orangeade-12",
+    "name": "Vitazade Orangeade (12 x 330ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "vitazade-pineapple-12",
+    "name": "Vitazade Pineapple (12 x 330ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "vitazade-raspberry-12",
+    "name": "Vitazade Raspberry (12 x 330ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "vitazade-bubblegum-12",
+    "name": "Vitazade Bubblegum (12 x 330ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "vitazade-cola-12",
+    "name": "Vitazade Cola (12 x 330ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "fanta-orange-cans-24",
+    "name": "Fanta Orange Cans (24 x 330ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "fanta-lemon-cans-24",
+    "name": "Fanta Lemon Cans (24 x 330ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "sprite-zero-cans-24",
+    "name": "Sprite Zero Sugar Cans (24 x 330ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "diet-coke-cans-24",
+    "name": "Diet Coke Cans (24 x 330ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "coca-cola-cans-24",
+    "name": "Coca-Cola Original Cans (24 x 330ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "coca-cola-zero-cans-24",
+    "name": "Coca-Cola Zero Sugar Cans (24 x 330ml)",
+    "own_brand": false,
+    "legacy_categories": [
+      "drinks",
+      "soft-drinks"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "nicky-soft-touch-toilet-tissue-80",
+    "name": "Nicky Soft Touch Toilet Tissue (5 x 16 rolls)",
+    "own_brand": false,
+    "legacy_categories": [
+      "household-packaging",
+      "cleaning"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "kennys-ranch-dressing-1l",
+    "name": "Kenny's Ranch Dressing 1L",
+    "own_brand": false,
+    "legacy_categories": [
+      "sauces-and-dressings"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "kennys-vinaigrette-1l",
+    "name": "Kenny's Vinaigrette 1L",
+    "own_brand": false,
+    "legacy_categories": [
+      "sauces-and-dressings"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "kennys-barbecue-sauce-1l",
+    "name": "Kenny's Oval Office Barbecue Sauce 1L",
+    "own_brand": false,
+    "legacy_categories": [
+      "sauces-and-dressings"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "kennys-plant-based-mayonnaise-1l",
+    "name": "Kenny's Plant Based Mayonnaise 1L",
+    "own_brand": false,
+    "legacy_categories": [
+      "sauces-and-dressings"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "blenders-sweet-chilli-sauce",
+    "name": "Blenders Sweet Chilli Sauce",
+    "own_brand": false,
+    "legacy_categories": [
+      "sauces-and-dressings"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "blenders-tomato-ketchup",
+    "name": "Blenders Tomato Ketchup",
+    "own_brand": false,
+    "legacy_categories": [
+      "sauces-and-dressings"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "blenders-barbecue-sauce",
+    "name": "Blenders Barbecue Sauce",
+    "own_brand": false,
+    "legacy_categories": [
+      "sauces-and-dressings"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "blenders-sriracha-sauce",
+    "name": "Blenders Sriracha Sauce",
+    "own_brand": false,
+    "legacy_categories": [
+      "sauces-and-dressings"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "blenders-dynamite-sauce",
+    "name": "Blenders Dynamite Sauce",
+    "own_brand": false,
+    "legacy_categories": [
+      "sauces-and-dressings"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "blenders-green-goddess-dressing",
+    "name": "Blenders Green Goddess Dressing",
+    "own_brand": false,
+    "legacy_categories": [
+      "sauces-and-dressings"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "blenders-chipotle-mayonnaise",
+    "name": "Blenders Chipotle Mayonnaise",
+    "own_brand": false,
+    "legacy_categories": [
+      "sauces-and-dressings"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "mae-ploy-sweet-chilli-sauce-730ml",
+    "name": "Mae Ploy Sweet Chilli Sauce 730ml",
+    "own_brand": false,
+    "legacy_categories": [
+      "sauces-and-dressings"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "original-crunch-n-seal-crispy-onions-1kg",
+    "name": "The Original Crunch n Seal Crispy Onions 1kg",
+    "own_brand": false,
+    "legacy_categories": [
+      "cooking-essentials"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "blenders-beef-bouillon-paste-880g",
+    "name": "Blenders Beef Bouillon Paste 880g",
+    "own_brand": false,
+    "legacy_categories": [
+      "cooking-essentials"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "scotts-steak-crispy-onions-regular-75g",
+    "name": "Scott's Steak Crispy Onions 75g",
+    "own_brand": false,
+    "legacy_categories": [
+      "cooking-essentials"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "scotts-smokey-bacon-crispy-onions-75g",
+    "name": "Scott's Smokey Bacon Crispy Onions 75g",
+    "own_brand": false,
+    "legacy_categories": [
+      "cooking-essentials"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "majestic-large-foil-platters-22in",
+    "name": "Majestic Large Foil Platters 22\"",
+    "own_brand": false,
+    "legacy_categories": [
+      "household-packaging",
+      "aluminium-foil"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "caterpack-sandwich-bags-500",
+    "name": "Caterpack Sandwich Bags (500, dispenser pack)",
+    "own_brand": false,
+    "legacy_categories": [
+      "household-packaging",
+      "for-the-home"
+    ],
+    "source": "client-photos-2026-12-11"
+  },
+  {
+    "slug": "paper-doyleys",
+    "name": "Paper Doyleys",
+    "own_brand": false,
+    "legacy_categories": [
+      "household-packaging",
+      "paper-plates"
+    ],
+    "source": "client-photos-2026-12-11"
   }
 ]
